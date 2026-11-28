@@ -31,13 +31,13 @@ public class InteractionLaggy : MonoBehaviour
         Random.Range(0, 2);
         if (Random.value < 0.5f)
         {
-            MinX = -7f;
+            MinX = -5f;
             MaxX = -2.5f;
             Debug.Log("MinX: " + MinX + ", MaxX: " + MaxX);
         }
         else
         {
-            MinX = 7f;
+            MinX = 5f;
             MaxX = 2.5f;
             Debug.Log("MinX: " + MinX + ", MaxX: " + MaxX);
         }
@@ -45,13 +45,13 @@ public class InteractionLaggy : MonoBehaviour
         Random.Range(0, 2);
         if (Random.value < 0.5f)
         {
-            MinY = -4f;
+            MinY = -3.5f;
             MaxY = -2.5f;
             Debug.Log("MinY: " + MinY + ", MaxY: " + MaxY);
         }
         else
         {
-            MinY = 4f;
+            MinY = 3.5f;
             MaxY = 2.5f;
             Debug.Log("MinY: " + MinY + ", MaxY: " + MaxY);
         }

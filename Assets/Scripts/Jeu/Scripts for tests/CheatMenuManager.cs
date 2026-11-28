@@ -7,7 +7,9 @@ public class CheatMenuManager : MonoBehaviour
     public GameObject popups;
     public GameObject boss;
     public GameObject upgrades;
+    public GameObject malus;
     public GameObject spawnMenu;
+    
 
     // Update is called once per frame
     public void OuvrirFermerAllCheat()
@@ -68,6 +70,24 @@ public class CheatMenuManager : MonoBehaviour
         if (upgrades != null)
         {
             upgrades.SetActive(false); // Désactive le Canvas des upgrades
+            spawnMenu.SetActive(true); // Réactive le Canvas du menu de triche
+        }
+    }
+
+    public void OuvrirMalus()
+    {
+        if (upgrades != null)
+        {
+            malus.SetActive(true); // Active ou désactive le Canvas des upgrades
+            spawnMenu.SetActive(false); // Désactive le Canvas du menu de triche
+        }
+    }
+
+    public void FermerMalus()
+    {
+        if (upgrades != null)
+        {
+            malus.SetActive(false); // Désactive le Canvas des upgrades
             spawnMenu.SetActive(true); // Réactive le Canvas du menu de triche
         }
     }
