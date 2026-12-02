@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 
 // ba c les popup quoi... jsp quoi dire de plus en gros c la classe mère, 
 // toutes les popup se base dessus donc c ici quon va coder tout les comportements commun a toutes les popup
