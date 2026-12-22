@@ -48,6 +48,12 @@ public class GameManager : MonoBehaviour
     [HideInInspector] public float lagHorizontal; // la force du malus de lag à l'écran (0 = pas de lag)
 
     int prochainPalier = 0; // numéro du prochain palier à atteindre
+    
+    [Header("Onde de choc")] /// Jolis header pour que mein Fuhrer ne pete pas les plombs
+    public float rayonOnde = 8f;
+    public float dureeOnde = 0.25f;
+    public float distanceRecul = 5f;
+    public float dureeRecul = 0.3f;
 
     void Awake()
     {
@@ -120,7 +126,12 @@ public class GameManager : MonoBehaviour
         if (isInvincible) return;
         vies--;
         finClignotement = Time.time + tempInvincibilité; //on set le temps de fin du clignotement a temps actuel + 0.5 (en gros sa va clignoter 0.5s)
-        if (vies <= 0) GameOver();
+        if (vies <= 0)
+        {
+            GameOver();
+            return;
+        }
+        StartCoroutine(OndeDeChoc());
         StartCoroutine(BecomeTemporarilyInvincible());
     }
 
@@ -176,5 +187,55 @@ public class GameManager : MonoBehaviour
     void Knockback()
     {
         
+    }
+    IEnumerator OndeDeChoc()
+    {
+        Vector3 centre = joueur.transform.position;
+        Popup[] popups = FindObjectsByType<Popup>(FindObjectsSortMode.None);
+        bool[] touchees = new bool[popups.Length];
+        // le cercle visible
+        LineRenderer cercle = new GameObject("Onde").AddComponent<LineRenderer>();
+        cercle.material = new Material(Shader.Find("Sprites/Default"));
+        cercle.startColor = cercle.endColor = Color.violetRed;
+        cercle.widthMultiplier = 0.2f;
+        cercle.loop = true;
+        cercle.positionCount = 48;
+        cercle.sortingOrder = 100;
+        float t = 0f;
+        while (t < 1f)
+        {
+            t = Mathf.Min(1f, t + Time.deltaTime / dureeOnde);
+            float rayon = rayonOnde * t;
+            for (int i = 0; i < cercle.positionCount; i++)
+            { float a = i * Mathf.PI * 2f / cercle.positionCount; 
+                cercle.SetPosition(i, centre + new Vector3(Mathf.Cos(a), Mathf.Sin(a)) * rayon);
+            }
+
+            for (int i = 0; i < popups.Length; i++)
+            { if (touchees[i] || popups[i] == null) continue;
+                Vector2 ecart = popups[i].transform.position - centre;
+                if (ecart.magnitude > rayon) continue;
+                touchees[i] = true;
+                Vector2 direction = ecart.sqrMagnitude > 0.001f ? ecart.normalized : Vector2.up;
+                StartCoroutine(Repousser(popups[i].transform, direction));
+            }
+            yield return null;
+        }
+
+        Destroy(cercle.material);
+        Destroy(cercle.gameObject);
+    }
+
+    IEnumerator Repousser(Transform cible, Vector2 direction)
+    {
+        float t = 0f, avant = 0f;
+        while (t < 1f && cible != null)
+        {
+            t = Mathf.Min(1f, t + Time.deltaTime / dureeRecul);
+            float apres = 1f - (1f - t) * (1f - t); // rapide puis freine
+            cible.position += (Vector3)(direction * distanceRecul * (apres - avant));
+            avant = apres;
+            yield return null;
+        }
     }
 }
