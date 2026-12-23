@@ -48,6 +48,8 @@ public class BossWiki : MonoBehaviour
         {
             int numero = Random.Range(0, disponibles.Count);
             tirage.Add(disponibles[numero]);
+            if (disponibles[numero + 1] != null) disponibles.RemoveAt(numero + 1);
+            if (disponibles[numero - 1] != null) disponibles.RemoveAt(numero - 1);
             disponibles.RemoveAt(numero);
         }
         return tirage;
