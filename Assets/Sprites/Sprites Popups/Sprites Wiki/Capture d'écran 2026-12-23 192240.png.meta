@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c707840e05c503949aa92b64c201e3ce
+guid: 44576789a2130a546b9a4f27413b5d2a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6672627096219653280
-    second: Missigno_Laggy1_0
+      213: -3410552225760108447
+    second: "Capture d'\xE9cran 2026-12-23 192240_0"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Missigno_Laggy1_0
+      name: "Capture d'\xE9cran 2026-12-23 192240_0"
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 80
-        height: 119
+        width: 200
+        height: 200
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0a491dcadfee99c50800000000000000
-      internalID: 6672627096219653280
+      spriteID: 160a6af02d84ba0d0800000000000000
+      internalID: -3410552225760108447
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Missigno_Laggy1_0: 6672627096219653280
+      "Capture d'\xE9cran 2026-12-23 192240_0": -3410552225760108447
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

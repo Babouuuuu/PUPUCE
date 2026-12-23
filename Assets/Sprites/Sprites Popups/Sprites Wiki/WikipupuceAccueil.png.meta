@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: cd102c3d55d148c4286c44017337f90f
+guid: ef4a461ffe75bf94bbb70529cfd1538c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3554320209180948668
-    second: Missigno_Laggy 1_0
+      213: 2265563177719804565
+    second: Schemas conception (3)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Missigno_Laggy 1_0
+      name: Schemas conception (3)_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 114
-        height: 159
+        width: 1080
+        height: 1080
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 44707c1f9948caec0800000000000000
-      internalID: -3554320209180948668
+      spriteID: 592b138e4b5e07f10800000000000000
+      internalID: 2265563177719804565
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Missigno_Laggy 1_0: -3554320209180948668
+      Schemas conception (3)_0: 2265563177719804565
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
