@@ -58,7 +58,11 @@ private GameManager gameManager;
         Popup popup = autre.GetComponent<Popup>(); //equivalent dun Cast sur Unreal Engine
         if (popup == null) return; // ce n'est pas une popup (par exemple le logo DVD)
 
-        popup.Detruire();
+        if (popup != null)
+        {
+            popup.Detruire();
+        }
+
         GameManager.instance.PerdreUneVie();
     }
    

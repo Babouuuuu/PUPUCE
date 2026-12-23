@@ -77,6 +77,12 @@ public class GameManager : MonoBehaviour
         dossier.color = clignote ? Color.red : Color.white; // pour select la couleur entre rouge et blanc celon ci il clignote
     }
 
+    // en quittant la scène ou le mode Play, le lag ne doit pas rester à l'écran
+    void OnDestroy()
+    {
+        Shader.SetGlobalFloat("_LagHorizontal", 0f);
+    }
+
     // remplissage de la barre entre 0 et 1
     public float Progression()
     {

@@ -21,16 +21,18 @@ public class Popup : MonoBehaviour
     public Text titre;
 
     // utilisés par les souris et Clippy pour ne pas viser tous la même popup (en gros on les definie a True quand deja cibler par le type)
-    [HideInInspector] public bool cibleeParUneSouris;
-    [HideInInspector] public bool cibleeParClippy;
+    public bool cibleeParUneSouris;
+    public bool cibleeParClippy;
     [HideInInspector] public bool bloquee;
 
-    int interactionsRestantes;
-    string titreDeBase;
+    [HideInInspector] public int interactionsRestantes;
+    [HideInInspector] public bool interactionSpeciale; // pour les popup qui ont un comportement spécial (genre le logo DVD ou les souris)
+    [HideInInspector] public string titreDeBase;
     Color couleurDuFond;
     Rigidbody2D rb;
     float finBlocage;
     float finTremblement;
+    Vector2 attraction; // ce que la tornade ajoute au déplacement de la popup
 
     // OnEnable / OnDisable -> appelés quand l'objet apparaît / disparaît pour les ajouter ou les virer de la list
     void OnEnable() { list.Add(this); }
@@ -52,7 +54,8 @@ public class Popup : MonoBehaviour
 
         // avance vers le joueur
         Vector2 versLeJoueur = GameManager.instance.joueur.transform.position - transform.position;
-        rb.linearVelocity = versLeJoueur.normalized * vitesse;
+        rb.linearVelocity = versLeJoueur.normalized * vitesse + attraction;
+        attraction = Vector2.zero; // la tornade la redonne à chaque pas de physique tant que la popup est dans son rayon
     }
 
     void Update()
@@ -77,6 +80,7 @@ public class Popup : MonoBehaviour
         if (interactionsRestantes <= 0) return; // déjà fermée -> précaution parce que on sais jamais
     
         interactionsRestantes--;
+        interactionSpeciale = true; // pour les popup qui ont un comportement spécial
         if (interactionsRestantes <= 0)
         {
             GameManager.instance.PopupFermee(xp); //on envoi l'xp pour la progression
@@ -110,13 +114,20 @@ public class Popup : MonoBehaviour
         fond.color = Color.gray; // fenêtre assombrie, comme une fenêtre inactive
     }
 
-    // appelé pour mettre fin au bloquage 
+    // appelé pour mettre fin au bloquage
     void Debloquer()
     {
         bloquee = false;
         cibleeParClippy = false;
         rb.bodyType = RigidbodyType2D.Dynamic;
         fond.color = couleurDuFond;
+    }
+
+    // appelé par la tornade -> la popup est attirée en plus de son déplacement normal
+    public void Attirer(Vector2 force)
+    {
+        if (bloquee) return; // une popup bloquée par Clippy ne bouge plus
+        attraction += force;
     }
 
     // fonction pour supprimer la popup
