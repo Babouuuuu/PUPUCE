@@ -32,10 +32,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 8590973215478751498}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &962997827207006899
 CanvasRenderer:
@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -87,6 +87,7 @@ GameObject:
   - component: {fileID: 6421080560996816569}
   - component: {fileID: 7220343694432502160}
   - component: {fileID: 9030608173135015684}
+  - component: {fileID: 6744373823792000913}
   m_Layer: 6
   m_Name: CaseC5
   m_TagString: Untagged
@@ -198,8 +199,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6744373823792000913}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &6744373823792000913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49599263872987942}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &79299375100111909
 GameObject:
   m_ObjectHideFlags: 0
@@ -232,10 +260,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1290726318058414626}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1048196477373175124
 CanvasRenderer:
@@ -265,7 +293,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -307,10 +335,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 8699554479582617797}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &553422377207709054
 CanvasRenderer:
@@ -340,7 +368,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -362,6 +390,7 @@ GameObject:
   - component: {fileID: 2556612769506211401}
   - component: {fileID: 1818183926326914071}
   - component: {fileID: 3299601666068113077}
+  - component: {fileID: 3978425616602752132}
   m_Layer: 6
   m_Name: BadCaseC5
   m_TagString: Untagged
@@ -473,8 +502,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3978425616602752132}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &3978425616602752132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 319395997675761015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &493874929814450337
 GameObject:
   m_ObjectHideFlags: 0
@@ -487,6 +543,7 @@ GameObject:
   - component: {fileID: 958182375528859259}
   - component: {fileID: 455039717571549191}
   - component: {fileID: 4036858178397095813}
+  - component: {fileID: 6377909744151369375}
   m_Layer: 6
   m_Name: CaseV2
   m_TagString: Untagged
@@ -598,8 +655,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6377909744151369375}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &6377909744151369375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 493874929814450337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &589233977352060604
 GameObject:
   m_ObjectHideFlags: 0
@@ -632,10 +716,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3420598932347613767}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4023523474281146384
 CanvasRenderer:
@@ -665,7 +749,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -687,6 +771,7 @@ GameObject:
   - component: {fileID: 5601116545058634885}
   - component: {fileID: 8290348466712195070}
   - component: {fileID: 753491227898714584}
+  - component: {fileID: 7794346030595206712}
   m_Layer: 6
   m_Name: BadCaseV1
   m_TagString: Untagged
@@ -798,8 +883,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7794346030595206712}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &7794346030595206712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 709173486691145551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &861877886881478024
 GameObject:
   m_ObjectHideFlags: 0
@@ -812,6 +924,7 @@ GameObject:
   - component: {fileID: 3615094379378147095}
   - component: {fileID: 1847214291479542861}
   - component: {fileID: 1892265053539391890}
+  - component: {fileID: 4746310237750360223}
   m_Layer: 6
   m_Name: BadCaseG1
   m_TagString: Untagged
@@ -923,8 +1036,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4746310237750360223}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &4746310237750360223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 861877886881478024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &933936494763086391
 GameObject:
   m_ObjectHideFlags: 0
@@ -1036,10 +1176,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 8082773987415967974}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3764378904565902040
 CanvasRenderer:
@@ -1069,7 +1209,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1111,10 +1251,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6512920396444109588}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4149269298836232858
 CanvasRenderer:
@@ -1144,7 +1284,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1186,10 +1326,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4359873961688753388}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7175463700677763731
 CanvasRenderer:
@@ -1219,7 +1359,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1320,6 +1460,7 @@ GameObject:
   - component: {fileID: 8261823435982445055}
   - component: {fileID: 9189149606835957222}
   - component: {fileID: 6534715819481986849}
+  - component: {fileID: 9010006657950329635}
   m_Layer: 6
   m_Name: CaseV6
   m_TagString: Untagged
@@ -1431,8 +1572,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 9010006657950329635}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &9010006657950329635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1350588176666363848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &1496549303204273994
 GameObject:
   m_ObjectHideFlags: 0
@@ -1465,10 +1633,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7807315585892568625}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &171191060512345429
 CanvasRenderer:
@@ -1498,7 +1666,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1520,6 +1688,7 @@ GameObject:
   - component: {fileID: 1917124142291400175}
   - component: {fileID: 1992283226850085218}
   - component: {fileID: 4754638297250676298}
+  - component: {fileID: 9066958472596048459}
   m_Layer: 6
   m_Name: BadCaseC2
   m_TagString: Untagged
@@ -1631,8 +1800,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 9066958472596048459}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &9066958472596048459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1560909586550241709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &1691807353866271642
 GameObject:
   m_ObjectHideFlags: 0
@@ -1665,10 +1861,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 8561979254774790954}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9108573335091746828
 CanvasRenderer:
@@ -1698,7 +1894,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1720,6 +1916,7 @@ GameObject:
   - component: {fileID: 2590491670599983451}
   - component: {fileID: 934223664781247608}
   - component: {fileID: 717722521974068744}
+  - component: {fileID: 7028132202159221423}
   m_Layer: 6
   m_Name: CaseG2
   m_TagString: Untagged
@@ -1831,8 +2028,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7028132202159221423}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &7028132202159221423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723425526366331014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &1831382299755760785
 GameObject:
   m_ObjectHideFlags: 0
@@ -1924,6 +2148,7 @@ GameObject:
   - component: {fileID: 1655609450373171537}
   - component: {fileID: 4526477481178085841}
   - component: {fileID: 3786627584961643832}
+  - component: {fileID: 5244007801185849544}
   m_Layer: 6
   m_Name: BadCaseG3
   m_TagString: Untagged
@@ -2035,8 +2260,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5244007801185849544}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &5244007801185849544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1958912278386028906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &2100807881530042011
 GameObject:
   m_ObjectHideFlags: 0
@@ -2049,6 +2301,7 @@ GameObject:
   - component: {fileID: 8170912842252062201}
   - component: {fileID: 5805060299548015787}
   - component: {fileID: 2933358465137988177}
+  - component: {fileID: 4655219121538669098}
   m_Layer: 6
   m_Name: BadCaseC4
   m_TagString: Untagged
@@ -2160,8 +2413,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4655219121538669098}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &4655219121538669098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100807881530042011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &2208781621458379574
 GameObject:
   m_ObjectHideFlags: 0
@@ -2174,6 +2454,7 @@ GameObject:
   - component: {fileID: 1259924084507659981}
   - component: {fileID: 4980888551317019871}
   - component: {fileID: 3400718442805664746}
+  - component: {fileID: 3109383851204463390}
   m_Layer: 6
   m_Name: CaseG1
   m_TagString: Untagged
@@ -2285,8 +2566,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3109383851204463390}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &3109383851204463390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2208781621458379574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &2242170157306473704
 GameObject:
   m_ObjectHideFlags: 0
@@ -2319,10 +2627,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 123730283111131754}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6977397112975613418
 CanvasRenderer:
@@ -2352,7 +2660,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2452,6 +2760,7 @@ GameObject:
   - component: {fileID: 7045071112386735160}
   - component: {fileID: 7822520382882697557}
   - component: {fileID: 8359564802746207729}
+  - component: {fileID: 7574840163979278815}
   m_Layer: 6
   m_Name: BadCaseC3
   m_TagString: Untagged
@@ -2563,8 +2872,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7574840163979278815}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &7574840163979278815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2669461964855853073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &2728016478418839819
 GameObject:
   m_ObjectHideFlags: 0
@@ -2577,6 +2913,7 @@ GameObject:
   - component: {fileID: 1083265139136347772}
   - component: {fileID: 3090568103301027612}
   - component: {fileID: 8400770942219936409}
+  - component: {fileID: 1245838343825834688}
   m_Layer: 6
   m_Name: BadCaseC1
   m_TagString: Untagged
@@ -2688,8 +3025,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1245838343825834688}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &1245838343825834688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2728016478418839819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &2735838519119816753
 GameObject:
   m_ObjectHideFlags: 0
@@ -2722,10 +3086,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7044831302534129620}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5608799482562734786
 CanvasRenderer:
@@ -2755,7 +3119,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2777,6 +3141,7 @@ GameObject:
   - component: {fileID: 8249851742210651486}
   - component: {fileID: 1665824338472526811}
   - component: {fileID: 7556098406705242039}
+  - component: {fileID: 2121696981309042902}
   m_Layer: 6
   m_Name: CaseV5
   m_TagString: Untagged
@@ -2888,8 +3253,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2121696981309042902}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &2121696981309042902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2856600722776392288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &3031131718942523821
 GameObject:
   m_ObjectHideFlags: 0
@@ -2902,6 +3294,7 @@ GameObject:
   - component: {fileID: 2749039257755586979}
   - component: {fileID: 6208004066548676077}
   - component: {fileID: 901196015568946234}
+  - component: {fileID: 1638457736694738912}
   m_Layer: 6
   m_Name: BadCaseV3
   m_TagString: Untagged
@@ -3013,8 +3406,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1638457736694738912}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &1638457736694738912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3031131718942523821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &3202462813203444407
 GameObject:
   m_ObjectHideFlags: 0
@@ -3047,10 +3467,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3811502630793892039}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5511653166099572328
 CanvasRenderer:
@@ -3080,7 +3500,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3102,6 +3522,7 @@ GameObject:
   - component: {fileID: 7843630984768906385}
   - component: {fileID: 7227103191935580235}
   - component: {fileID: 6010165752932483704}
+  - component: {fileID: 6470531283821387244}
   m_Layer: 6
   m_Name: BadCaseV4
   m_TagString: Untagged
@@ -3213,8 +3634,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6470531283821387244}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &6470531283821387244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3235661039954002442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &3270726587855804807
 GameObject:
   m_ObjectHideFlags: 0
@@ -3306,6 +3754,7 @@ GameObject:
   - component: {fileID: 6598024578466548836}
   - component: {fileID: 1651453939353377095}
   - component: {fileID: 8573925345554246075}
+  - component: {fileID: 5544654135827015616}
   m_Layer: 6
   m_Name: CaseC4
   m_TagString: Untagged
@@ -3417,8 +3866,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5544654135827015616}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &5544654135827015616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3360886711369142770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &3504095562230360253
 GameObject:
   m_ObjectHideFlags: 0
@@ -3451,10 +3927,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2343209506167073509}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2941356654653984620
 CanvasRenderer:
@@ -3484,7 +3960,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3601,10 +4077,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6794584232712072225}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4818628938604642790
 CanvasRenderer:
@@ -3634,7 +4110,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3676,10 +4152,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3172039145161998692}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &388101907225018449
 CanvasRenderer:
@@ -3709,7 +4185,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3751,10 +4227,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4446374465665398458}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6421042789829498198
 CanvasRenderer:
@@ -3784,7 +4260,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3885,6 +4361,7 @@ GameObject:
   - component: {fileID: 6754481907464583057}
   - component: {fileID: 1712663205430188065}
   - component: {fileID: 4856193760753028029}
+  - component: {fileID: 5554591255395751382}
   m_Layer: 6
   m_Name: CaseG7
   m_TagString: Untagged
@@ -3996,8 +4473,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5554591255395751382}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &5554591255395751382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4491239422445533806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &4514134453452265909
 GameObject:
   m_ObjectHideFlags: 0
@@ -4143,6 +4647,7 @@ GameObject:
   - component: {fileID: 6361850646734544072}
   - component: {fileID: 6888063046272816706}
   - component: {fileID: 135833329168751257}
+  - component: {fileID: 5161440331400712624}
   m_Layer: 6
   m_Name: CaseG6
   m_TagString: Untagged
@@ -4254,8 +4759,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5161440331400712624}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &5161440331400712624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4626602557677760557}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &4667678236745561512
 GameObject:
   m_ObjectHideFlags: 0
@@ -4533,10 +5065,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 331000658258043596}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4707361030836514186
 CanvasRenderer:
@@ -4566,7 +5098,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4852,6 +5384,7 @@ GameObject:
   - component: {fileID: 8217496181150112320}
   - component: {fileID: 622795801676980274}
   - component: {fileID: 9182111073323051560}
+  - component: {fileID: 6859489182156863593}
   m_Layer: 6
   m_Name: CaseC1
   m_TagString: Untagged
@@ -4963,8 +5496,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6859489182156863593}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &6859489182156863593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5646653970120678889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &5745927915981473590
 GameObject:
   m_ObjectHideFlags: 0
@@ -4977,6 +5537,7 @@ GameObject:
   - component: {fileID: 9154457267732232321}
   - component: {fileID: 8388487703194374679}
   - component: {fileID: 1287025229178549290}
+  - component: {fileID: 7886847960245052513}
   m_Layer: 6
   m_Name: BadCaseG2
   m_TagString: Untagged
@@ -5088,8 +5649,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7886847960245052513}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &7886847960245052513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5745927915981473590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &5827801249349537245
 GameObject:
   m_ObjectHideFlags: 0
@@ -5102,6 +5690,7 @@ GameObject:
   - component: {fileID: 4875408726979397784}
   - component: {fileID: 7973467242419807910}
   - component: {fileID: 2000305431354775025}
+  - component: {fileID: 1113872928314984398}
   m_Layer: 6
   m_Name: CaseV1
   m_TagString: Untagged
@@ -5213,8 +5802,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1113872928314984398}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &1113872928314984398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5827801249349537245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &5877251072210411236
 GameObject:
   m_ObjectHideFlags: 0
@@ -5227,6 +5843,7 @@ GameObject:
   - component: {fileID: 2933814971596320608}
   - component: {fileID: 8953346904205734693}
   - component: {fileID: 11397988355936930}
+  - component: {fileID: 1759739067001481414}
   m_Layer: 6
   m_Name: BadCaseV2
   m_TagString: Untagged
@@ -5338,8 +5955,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1759739067001481414}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &1759739067001481414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5877251072210411236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &5962257033275394393
 GameObject:
   m_ObjectHideFlags: 0
@@ -5352,6 +5996,7 @@ GameObject:
   - component: {fileID: 1055882628480369060}
   - component: {fileID: 2170722559240758236}
   - component: {fileID: 2167870948255987811}
+  - component: {fileID: 843775400375134022}
   m_Layer: 6
   m_Name: CaseC2
   m_TagString: Untagged
@@ -5463,8 +6108,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 843775400375134022}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &843775400375134022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5962257033275394393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &5981248695896596307
 GameObject:
   m_ObjectHideFlags: 0
@@ -5497,10 +6169,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 8088562773908865007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8103289597487986286
 CanvasRenderer:
@@ -5530,7 +6202,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5572,10 +6244,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2579826434292155894}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4532599032429979952
 CanvasRenderer:
@@ -5605,7 +6277,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5780,10 +6452,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2633580848029679445}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5172108396985237902
 CanvasRenderer:
@@ -5813,7 +6485,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5942,10 +6614,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5317233349313645681}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4318856586693568925
 CanvasRenderer:
@@ -5975,7 +6647,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6149,10 +6821,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3163472250895708556}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7074980963647552885
 CanvasRenderer:
@@ -6182,7 +6854,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6337,6 +7009,7 @@ GameObject:
   - component: {fileID: 6641626056241064958}
   - component: {fileID: 5200278276697472287}
   - component: {fileID: 6147310405995595442}
+  - component: {fileID: 6628637188335805981}
   m_Layer: 6
   m_Name: CaseV4
   m_TagString: Untagged
@@ -6448,8 +7121,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6628637188335805981}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &6628637188335805981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7312296803469347693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &7803317938777187906
 GameObject:
   m_ObjectHideFlags: 0
@@ -6482,10 +7182,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6286704830025851300}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5274769530350456034
 CanvasRenderer:
@@ -6515,7 +7215,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6537,6 +7237,7 @@ GameObject:
   - component: {fileID: 7596218109992226701}
   - component: {fileID: 1056481043282767537}
   - component: {fileID: 6923870457938520407}
+  - component: {fileID: 2052554477829818398}
   m_Layer: 6
   m_Name: CaseG4
   m_TagString: Untagged
@@ -6648,8 +7349,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2052554477829818398}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &2052554477829818398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7846266844607925204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &7882550440909837200
 GameObject:
   m_ObjectHideFlags: 0
@@ -6682,10 +7410,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 969781176122400816}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9100722088299283919
 CanvasRenderer:
@@ -6715,7 +7443,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6737,6 +7465,7 @@ GameObject:
   - component: {fileID: 3478153159168639447}
   - component: {fileID: 3770469768693186917}
   - component: {fileID: 582047662880033135}
+  - component: {fileID: 6207005635288710602}
   m_Layer: 6
   m_Name: CaseG5
   m_TagString: Untagged
@@ -6848,8 +7577,35 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6207005635288710602}
+        m_TargetAssemblyTypeName: CasesCaptchaScale, Assembly-CSharp
+        m_MethodName: ColorCase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &6207005635288710602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8319333123850578611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9752dc51c6f0b99469ab668893ac3a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasesCaptchaScale
+  imageCase: {fileID: 0}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  toggleCase: {fileID: 0}
 --- !u!1 &8322870660480292481
 GameObject:
   m_ObjectHideFlags: 0
@@ -7082,10 +7838,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1238964851529698814}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8742939027652479743
 CanvasRenderer:
@@ -7115,7 +7871,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -7157,10 +7913,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 8375536223315450487}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2414955423016138551
 CanvasRenderer:
@@ -7190,7 +7946,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -7232,10 +7988,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1780047178843805082}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8136337394911822096
 CanvasRenderer:
@@ -7265,7 +8021,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e84f665d806cac478481b0778464574, type: 3}
+  m_Sprite: {fileID: -6939721934585561838, guid: b14359bed5f7fe14d96be34c65e25fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

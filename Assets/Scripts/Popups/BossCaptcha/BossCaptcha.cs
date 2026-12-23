@@ -43,7 +43,8 @@ public class BossCaptcha : MonoBehaviour
 
         if (randomNumber2 == randomNumber)
         {
-            randomNumber2 = randomNumber2 + 1;
+            ResetCaptcha();
+            return;
         }
 
         if (randomNumber2 == 1)
@@ -57,10 +58,6 @@ public class BossCaptcha : MonoBehaviour
         else if (randomNumber2 == 3)
         {
             captchaGame.SetActive(true);
-        }
-        if (randomNumber2 == 4)
-        {
-            captchaCar.SetActive(true);
         }
     }
 }
