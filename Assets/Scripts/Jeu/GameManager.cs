@@ -69,6 +69,7 @@ public class GameManager : MonoBehaviour
         instance = this;
         vies = viesMax;
         Time.timeScale = 1f; // au cas où on relance la partie depuis un écran en pause
+        dossier = joueur.imageJoueur;
     }
 
     void Update()

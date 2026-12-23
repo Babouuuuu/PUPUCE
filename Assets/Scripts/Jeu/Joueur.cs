@@ -11,7 +11,8 @@ public class Joueur : MonoBehaviour
     public float vitesse = 3.5f;
     [Tooltip("L'image du dossier")]
     public Image dossier;
-private GameManager gameManager;
+    public Image imageJoueur;
+    private GameManager gameManager;
     
 
     Rigidbody2D rb;
