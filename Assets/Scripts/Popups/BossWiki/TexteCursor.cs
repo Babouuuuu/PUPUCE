@@ -9,7 +9,6 @@ public class TexteCursor : MonoBehaviour
         if (collision.gameObject.CompareTag("Cursor"))
         {
             texteApparaissant.SetActive(true);
-            Debug.Log("Le joueur est entré dans la zone texte.");
         }
     }
 
@@ -18,7 +17,6 @@ public class TexteCursor : MonoBehaviour
         if (collision.gameObject.CompareTag("Cursor"))
         {
             texteApparaissant.SetActive(false);
-            Debug.Log("Le joueur est sorti dans la zone texte.");
         }
     }
 }
