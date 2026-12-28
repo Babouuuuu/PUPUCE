@@ -199,7 +199,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e6704160d879174b8cd8fe6cbdee89b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Popup
-  vitesse: 0.9
+  vitesse: 0.7
   interactionsNecessaires: 1
   xp: 1
   fenetre: {fileID: 7241479123564176516}
