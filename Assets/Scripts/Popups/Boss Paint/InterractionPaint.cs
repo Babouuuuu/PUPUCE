@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -32,13 +33,19 @@ public class InterractionPaint : MonoBehaviour
     {
         if(isRedColorIn && isYellowColorIn && isGreenColorIn && isCyanColorIn && isBlueColorIn && isMagentaColorIn)
         {
-            var spawner = SpawnerPopups.instance;
-            int newArray = spawner.popups.Length;
+            if (artPaintPrefab != null)
+            {
+                var spawner = SpawnerPopups.instance;
+                int newArray = spawner.popups.Length;
 
-            lineGenerator.image.transform.SetParent(null);
-            lineGenerator.image.transform.position = new Vector2(100, 100);
-            System.Array.Resize(ref spawner.popups, newArray + 1);
-            spawner.popups[newArray] = new SpawnerPopups.TypeDePopup{ prefab = artPaintPrefab, apparaitApres = 0f, chanceApparaitre = mpieceChance };
+                lineGenerator.image.transform.SetParent(null);
+                lineGenerator.image.transform.position = new Vector2(100, 100);
+                Renderer[] listeLignes = lineGenerator.image.GetComponentsInChildren<Renderer>();
+                foreach (Renderer renderer in listeLignes) renderer.sortingLayerName = "SpecialPop";
+                System.Array.Resize(ref spawner.popups, newArray + 1);
+                spawner.popups[newArray] = new SpawnerPopups.TypeDePopup{ prefab = artPaintPrefab, apparaitApres = 0f, chanceApparaitre = mpieceChance };
+            }
+
             popup.Interaction();
             Debug.Log("Bravo, vous avez trouvé toutes les couleurs !");
         }

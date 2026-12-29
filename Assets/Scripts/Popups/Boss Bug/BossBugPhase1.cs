@@ -7,9 +7,13 @@ public class BossBugPhase1 : MonoBehaviour
     public Popup popup;
     public List<GameObject> interactionsSpawned;
     public Image fenetre;
+    public Button bouton;
     public Slider slider;
     public Button boutonMaintenir;
-    public Button bouton;
+    public GameObject cases;
+    public Button boutonFuyant;
+    public Button boutonSpam;
+    
 
     void Start()
     {
@@ -49,6 +53,31 @@ public class BossBugPhase1 : MonoBehaviour
         interactionsSpawned.Add(newBouton);
     }
 
+    void SpawnCases()
+    {
+        GameObject newCases = Instantiate(cases.gameObject, fenetre.transform.position, Quaternion.identity, fenetre.transform);
+        newCases.transform.localPosition = ZoneDeSpawn(-250, 15, -180, 180);
+        newCases.GetComponent<InteractionCasesBug>().popup = popup;
+        interactionsSpawned.Add(newCases);
+    }
+
+    void SpawnFuyant()
+    {
+        GameObject newFuyant = Instantiate(boutonFuyant.gameObject, fenetre.transform.position, Quaternion.identity, fenetre.transform);
+        newFuyant.transform.localPosition = ZoneDeSpawn(-250, 15, -180, 180);
+        newFuyant.GetComponent<BoutonFuyant>().zone = fenetre.rectTransform;
+        newFuyant.GetComponent<Button>().onClick.AddListener(popup.Interaction);
+        interactionsSpawned.Add(newFuyant);
+    }
+
+    void SpawnSpam()
+    {
+        GameObject newSpam = Instantiate(boutonSpam.gameObject, fenetre.transform.position, Quaternion.identity, fenetre.transform);
+        newSpam.transform.localPosition = ZoneDeSpawn(-250, 15, -180, 180);
+        newSpam.GetComponent<InteractionSpamBug>().popup = popup;
+        interactionsSpawned.Add(newSpam);
+    }
+
     Vector3 ZoneDeSpawn(float minx, float maxx, float miny, float maxy)
     {
         return new Vector3(Random.Range(minx, maxx), Random.Range(miny, maxy), 0);
@@ -56,10 +85,13 @@ public class BossBugPhase1 : MonoBehaviour
 
     void ChooseRandom()
     {
-        int random = Random.Range(1, 4);
+        int random = Random.Range(1, 7);
 
         if (random == 1) SpawnSlider();
         else if (random == 2) SpawnMaintenir();
         else if (random == 3) SpawnNormal();
+        else if (random == 4) SpawnCases();
+        else if (random == 5) SpawnFuyant();
+        else if (random == 6) SpawnSpam();
     }
 }

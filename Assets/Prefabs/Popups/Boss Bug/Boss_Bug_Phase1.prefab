@@ -139,8 +139,8 @@ Canvas:
   m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: -1463931073
+  m_SortingOrder: 1
   m_TargetDisplay: 0
 --- !u!114 &1853596210390741421
 MonoBehaviour:
@@ -405,7 +405,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b5069d71f0beab46a9b7a64253effda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossBugDebut
-  prefabBossNextPhase: {fileID: 5525218867543850957, guid: 52a6ec6b7eb41fb4aaca081e35ef19f7, type: 3}
+  prefabBossNextPhase: {fileID: 7119567518661167088, guid: 228d2d840663e2b4cb163ded4bd98643, type: 3}
 --- !u!114 &6995408010381654904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -421,9 +421,12 @@ MonoBehaviour:
   popup: {fileID: 9209478634134238416}
   interactionsSpawned: []
   fenetre: {fileID: 2606428671729648931}
+  bouton: {fileID: 708632363775039682, guid: e84303a7d969662448b31f60e5c57675, type: 3}
   slider: {fileID: 5112128612468704038, guid: 5e1096a407bfa704cb464f48b9434edf, type: 3}
   boutonMaintenir: {fileID: 4602198017230743175, guid: 270838696c3a36e45942538a64791fc8, type: 3}
-  bouton: {fileID: 708632363775039682, guid: e84303a7d969662448b31f60e5c57675, type: 3}
+  cases: {fileID: 6879566228317604471, guid: b941490832f52944d8d2632457d757fb, type: 3}
+  boutonFuyant: {fileID: 3761454152293293830, guid: c82d9989ad91b124d8adf4dcc063cef6, type: 3}
+  boutonSpam: {fileID: 4090602603829913262, guid: 8a348c03e602ec64e9fb541369386f36, type: 3}
 --- !u!1 &9182857313358788888
 GameObject:
   m_ObjectHideFlags: 0

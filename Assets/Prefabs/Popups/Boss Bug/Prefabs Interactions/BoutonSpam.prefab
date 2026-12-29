@@ -91,6 +91,7 @@ GameObject:
   - component: {fileID: 8591729602748827724}
   - component: {fileID: 4053300703313823282}
   - component: {fileID: 4090602603829913262}
+  - component: {fileID: 2176538272604000095}
   m_Layer: 0
   m_Name: BoutonSpam
   m_TagString: Untagged
@@ -139,7 +140,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.6603774, g: 0.6603774, b: 0.6603774, a: 1}
+  m_Color: {r: 0.7837366, g: 0.79622644, b: 0, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -199,4 +200,32 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4053300703313823282}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2176538272604000095}
+        m_TargetAssemblyTypeName: InteractionSpamBug, Assembly-CSharp
+        m_MethodName: Spam
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &2176538272604000095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5518331984154853079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f34bfe71e3f62441bdf429f53db2f47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractionSpamBug
+  titre: {fileID: 2567190562496468550}
+  titreDeBase: 
+  nombreClics: 4
+  popup: {fileID: 0}
