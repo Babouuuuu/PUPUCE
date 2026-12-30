@@ -30,6 +30,7 @@ public class GameManager : MonoBehaviour
     public GameObject ecranGameOver;
     public Text texteGameOver;
     public GameObject ecranVictoire;
+    public Image cursor;
     public float tempInvincibilité = 3f;
     
     public bool isInvincible = false;

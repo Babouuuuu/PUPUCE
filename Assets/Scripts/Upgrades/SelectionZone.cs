@@ -14,6 +14,7 @@ public class SelectionZone : MonoBehaviour
     [Header("Rectangle")]
     public Color couleurRectangle = new Color(0.2f, 0.5f, 1f, 0.35f); // bleu transparent normalement
     public int ordreAffichage = 20; // devant tout
+    public float tempsBloquage = 2f;
 
     float finCooldown;
     bool enSelection;
@@ -53,11 +54,16 @@ public class SelectionZone : MonoBehaviour
         if (souris == null) return;
         if (Time.timeScale == 0f) return;
 
-        if (souris.rightButton.wasPressedThisFrame && Time.time >= finCooldown)
+        if (Time.time >= finCooldown)
         {
-            enSelection = true;
-            depart = PositionSouris();
-            rectangle.gameObject.SetActive(true);
+            if (souris.rightButton.wasPressedThisFrame)
+            {
+                enSelection = true;
+                GameManager.instance.cursor.color = Color.skyBlue;
+                depart = PositionSouris();
+                rectangle.gameObject.SetActive(true);               
+            }
+            else if (enSelection == false) GameManager.instance.cursor.color = Color.white;
         }
 
         if (enSelection && souris.rightButton.isPressed)
@@ -70,6 +76,7 @@ public class SelectionZone : MonoBehaviour
         if (enSelection && souris.rightButton.wasReleasedThisFrame)
         {
             enSelection = false;
+            GameManager.instance.cursor.color = Color.gray;
             rectangle.gameObject.SetActive(false);
             Tuer(depart, PositionSouris());
             finCooldown = Time.time + cooldown;
@@ -97,7 +104,7 @@ public class SelectionZone : MonoBehaviour
 
             if (zone.Contains(popup.transform.position))
             {
-                popup.Interaction();
+                popup.Bloquer(tempsBloquage);
                 nbTues++;
             }
         }
