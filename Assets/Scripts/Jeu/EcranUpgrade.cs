@@ -44,9 +44,14 @@ public class EcranUpgrade : MonoBehaviour
     List<TypeUpgrade> upgradesTirees;
     List<TypeUpgrade> malusTires;
     float heureOuverture;
+    bool prochainEcranSansMalus; // true quand on vient de prendre un malus -> l'écran de l'upgrade bonus n'en propose pas
 
     public void Ouvrir()
     {
+        // est-ce l'écran de l'upgrade bonus gagnée grâce a un malus ? (on remet a false pour les écrans d'après)
+        bool ecranBonus = prochainEcranSansMalus;
+        prochainEcranSansMalus = false;
+
         upgradesTirees = TirerAuHasard(upgrades, cartesUpgrade.Length);
 
         // Si tout est déjà au niveau maximum, il n'y a rien à choisir
@@ -57,7 +62,8 @@ public class EcranUpgrade : MonoBehaviour
         }
 
         // Un malus rapporte une upgrade en plus -> on ne le propose pas s'il ne reste plus rien à gagner
-        if (UpgradesRestantes() > 1 + GameManager.instance.upgradesEnAttente) malusTires = TirerAuHasard(malus, cartesMalus.Length);
+        // ni sur l'écran bonus d'un malus, sinon on pourrait enchaîner malus -> bonus -> malus -> bonus... a l'infini
+        if (!ecranBonus && UpgradesRestantes() > 1 + GameManager.instance.upgradesEnAttente) malusTires = TirerAuHasard(malus, cartesMalus.Length);
         else malusTires = new List<TypeUpgrade>();
 
         gameObject.SetActive(true);
@@ -84,6 +90,7 @@ public class EcranUpgrade : MonoBehaviour
         if (ClicTropRapide()) return;
         Installer(malusTires[numeroCarte]);
         GameManager.instance.upgradesEnAttente++;
+        prochainEcranSansMalus = true; // l'écran de l'upgrade en plus ne proposera pas de malus
         AfficherCartes(cartesMalus, new List<TypeUpgrade>()); // une liste vide cache les cartes : un seul malus par écran
     }
 

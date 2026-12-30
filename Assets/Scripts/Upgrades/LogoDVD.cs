@@ -51,6 +51,8 @@ public class LogoDVD : MonoBehaviour
     }
 
     // Appelé automatiquement quand le logo (collider "Is Trigger") touche un autre collider
+    // comme les souris, le logo ne fait qu'UNE interaction par contact (cocher une case, un bouton...) au lieu de fermer la popup
+    // (pour un bouton a maintenir ou un slider, l'appui continue tout seul jusqu'au bout même si le logo est reparti)
     void OnTriggerEnter2D(Collider2D autre)
     {
         Popup popup = autre.GetComponent<Popup>();

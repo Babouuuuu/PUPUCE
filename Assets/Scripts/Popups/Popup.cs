@@ -73,14 +73,105 @@ public class Popup : MonoBehaviour
         else fenetre.anchoredPosition = Vector2.zero;
     }
 
-    // pour les click souris (en gros quand on veut une action style cocher une case plutot que tout faire)
-    public void Action()
+    // pour les click des souris autonomes et les contacts du logo DVD : comme un vrai joueur, ils ne font qu'UNE interaction a la fois
+    // (cocher une case, cliquer sur un bouton, rester appuyée...) au lieu de fermer la popup d'un coup
+    // elle renvoie le temps pendant lequel la souris doit rester appuyée sur la popup (0 = un simple clic)
+    public float Action()
     {
-        this.Interaction();
-        // on va ajouter ici pour slider manuellement ou cocher les cases
+        // popup a cases : la souris coche une seule case (ou clique sur "Suivant" si tout est bon)
+        InteractionCases cases = GetComponentInChildren<InteractionCases>();
+        if (cases != null)
+        {
+            cases.ActionSouris();
+            return 0f;
+        }
+
+        // boss Captcha : pareil, une étape a la fois (robot, une case, "Suivant")
+        InteractionCasesBoss captcha = GetComponentInChildren<InteractionCasesBoss>();
+        if (captcha != null)
+        {
+            captcha.ActionSouris();
+            return 0f;
+        }
+
+        // boss Paint : on ne sait pas dessiner -> on clique juste sur "Finish" (ça ne valide que si le joueur a mis toutes les couleurs)
+        InterractionPaint paint = GetComponentInChildren<InterractionPaint>();
+        if (paint != null)
+        {
+            paint.CliquerFinish();
+            return 0f;
+        }
+
+        // bouton a maintenir : la souris reste appuyée le temps qu'il faut
+        InteractionMaintenir maintenir = GetComponentInChildren<InteractionMaintenir>();
+        if (maintenir != null)
+        {
+            maintenir.AppuyerParUneSouris();
+            return maintenir.duree;
+        }
+
+        // slider : la souris le fait glisser jusqu'au bout petit a petit
+        InteractionSlider slider = GetComponentInChildren<InteractionSlider>();
+        if (slider != null)
+        {
+            slider.GlisserParUneSouris();
+            return slider.dureeGlissementSouris;
+        }
+
+        // bouton fuyant : tant qu'il peut encore s'enfuir, la souris le rate
+        BoutonFuyant boutonFuyant = GetComponentInChildren<BoutonFuyant>();
+        if (boutonFuyant != null && boutonFuyant.Fuir()) return 0f;
+
+        // sinon c'est une popup a bouton -> un clic = une interaction (WinRAR (5) demandera donc 5 clics)
+        Interaction();
+        return 0f;
     }
 
-    // branchée sur les boutons (OnClick) dans l'Inspector et appelée par les scripts d'interaction, les souris et le logo DVD
+    // l'élément sur lequel la prochaine Action va agir (la case, le bouton, la poignée du slider...)
+    // la souris va dessus au lieu du milieu de la fenêtre -> il faut garder le même ordre que dans Action
+    public Transform ElementVise()
+    {
+        InteractionCases cases = GetComponentInChildren<InteractionCases>();
+        if (cases != null) return cases.ElementVise();
+
+        InteractionCasesBoss captcha = GetComponentInChildren<InteractionCasesBoss>();
+        if (captcha != null) return captcha.ElementVise();
+
+        InterractionPaint paint = GetComponentInChildren<InterractionPaint>();
+        if (paint != null) return TrouverBouton(paint, "CliquerFinish");
+
+        // le script est directement sur le bouton a maintenir
+        InteractionMaintenir maintenir = GetComponentInChildren<InteractionMaintenir>();
+        if (maintenir != null) return maintenir.transform;
+
+        // la poignée du slider : elle avance pendant que la souris glisse, donc la souris la suit
+        InteractionSlider slider = GetComponentInChildren<InteractionSlider>();
+        if (slider != null && slider.slider.handleRect != null) return slider.slider.handleRect;
+
+        // popup a bouton (le bouton fuyant compris) -> le bouton qui ferme la popup
+        return TrouverBouton(this, "Interaction");
+    }
+
+    // cherche dans la popup le bouton dont le OnClick (réglé dans l'Inspector) appelle cette méthode de ce script
+    // ex : TrouverBouton(this, "Interaction") -> le bouton qui ferme la popup (et pas le faux bouton qui la fait trembler)
+    // GetComponentsInChildren ne renvoie que les objets actifs -> on trouve seulement un bouton affiché
+    public Transform TrouverBouton(Object script, string nomMethode)
+    {
+        foreach (Button bouton in GetComponentsInChildren<Button>())
+        {
+            // un OnClick peut appeler plusieurs méthodes, on les regarde toutes
+            for (int i = 0; i < bouton.onClick.GetPersistentEventCount(); i++)
+            {
+                if (bouton.onClick.GetPersistentTarget(i) == script && bouton.onClick.GetPersistentMethodName(i) == nomMethode)
+                {
+                    return bouton.transform;
+                }
+            }
+        }
+        return transform; // pas trouvé -> on vise le milieu de la fenêtre comme avant
+    }
+
+    // branchée sur les boutons (OnClick) dans l'Inspector et appelée par les scripts d'interaction (les souris et le logo DVD passent par Action)
     public void Interaction()
     {
         if (interactionsRestantes <= 0) return; // déjà fermée -> précaution parce que on sais jamais

@@ -5,6 +5,8 @@ public class SourisAutonome : MonoBehaviour
 {
     [Tooltip("secondes pour aller d'une popup a la suivante")]
     public float delaiEntreDeuxPopups = 2f;
+    [Tooltip("Où est le bout du doigt par rapport au centre du sprite : c'est lui qui doit arriver sur la case / le bouton")]
+    public Vector2 boutDuDoigt = new Vector2(-0.06f, 0.25f);
 
     Popup cible;
     float heureDuClic; // le moment où la souris arrive sur sa cible et clique
@@ -30,6 +32,7 @@ public class SourisAutonome : MonoBehaviour
         // pas de cible -> on en cherche une nouvelle
         if (cible == null)
         {
+            resteAppuyee = false; // la popup a été fermée pendant qu'on appuyait dessus
             cible = TrouverUnePopup();
             if (cible == null) return; // aucune popup à l'écran donc on ne fait rien
         
@@ -37,19 +40,34 @@ public class SourisAutonome : MonoBehaviour
             heureDuClic = Time.time + delaiEntreDeuxPopups; // le trajet commence maintenant
         }
 
-        // elle est recalculée a chaque frame car la popup avance pendant le trajet et il faut que la souris arrive pile à l'heure
-        Vector2 versLaCible = cible.transform.position - transform.position;
+        // l'endroit exact où la souris va agir : la case a cocher, le bon bouton, la poignée du slider...
+        // il est recalculé a chaque frame car la popup avance et la poignée du slider bouge
+        Vector3 element = CentreDe(cible.ElementVise());
+
+        // la souris reste appuyée -> elle suit l'élément (la poignée du slider glisse, le bouton suit la popup) jusqu'a la fin de l'appui
+        if (resteAppuyee)
+        {
+            transform.position = PositionPourViser(element);
+            if (Time.time >= finAppui) Relacher();
+            return;
+        }
+
+        // rotation du sprite pour que le doigt soit tourné vers l'élément
+        // seulement de loin : de près la main tournerait sur elle même car le doigt n'est pas au centre du sprite
+        Vector2 versLElement = element - transform.position;
+        if (versLElement.magnitude > 0.5f) transform.up = versLElement;
+
+        // c'est le bout du doigt qui doit arriver sur l'élément, pas le centre de la main
+        Vector3 destination = PositionPourViser(element);
+        Vector2 versLaCible = destination - transform.position;
 
         // la max c pour eviter de se retrouver avec une vitesse négative si la souris est en retard -> sinon vitesse négative
         float tempsRestant = Mathf.Max(heureDuClic - Time.time, Time.deltaTime);
-        // la c litéralement vitesse = ditance / temps
+        // la c litéralement vitesse = ditance / temps (pour arriver pile a l'heure du clic)
         float vitesse = versLaCible.magnitude / tempsRestant;
+        transform.position = Vector2.MoveTowards(transform.position, destination, vitesse * Time.deltaTime);
 
-        // rotation du sprite pour que le doigt soit tourner vers la cible
-        if (versLaCible.magnitude > 0.1f) transform.up = versLaCible;
-        transform.position = Vector2.MoveTowards(transform.position, cible.transform.position, vitesse * Time.deltaTime);
-
-        // la quand le temps est fini on click (on fait laction de la fenetre il faudra coder plus tard les interaction)
+        // la quand le temps est fini on click -> UNE seule interaction (cocher une case, un bouton, maintenir...)
         if (Time.time >= heureDuClic)
         {
             cible.cibleeParUneSouris = false;
@@ -61,6 +79,36 @@ public class SourisAutonome : MonoBehaviour
                 Debug.Log("Bloquer");
             }
         }
+    }
+
+    // le milieu de l'élément dans le monde
+    // (transform.position donne le pivot, et sur nos boutons il est dans le coin en haut a gauche -> la souris visait le coin)
+    Vector3 CentreDe(Transform element)
+    {
+        RectTransform rect = element.GetComponent<RectTransform>();
+        if (rect == null) return element.position; // pas un élément d'interface -> on garde sa position
+
+        // rect.center = le milieu du rectangle, compté depuis le pivot -> TransformPoint le place dans le monde
+        return rect.TransformPoint(rect.rect.center);
+    }
+
+    // la position que doit avoir la souris pour que le bout de son doigt soit pile sur l'élément
+    Vector3 PositionPourViser(Vector3 element)
+    {
+        // TransformPoint donne la position du bout du doigt dans le monde (en tenant compte de la rotation de la main)
+        Vector3 duCentreAuDoigt = transform.TransformPoint(boutDuDoigt) - transform.position;
+        Vector3 position = element - duCentreAuDoigt;
+        position.z = transform.position.z; // on ne change pas la profondeur de la souris, seulement x et y
+        return position;
+    }
+
+    // fin de l'interaction -> on libère la popup, la prochaine cible sera cherchée a la frame suivante
+    // (si c'est encore la plus proche la souris y retournera pour l'interaction d'après)
+    void Relacher()
+    {
+        resteAppuyee = false;
+        if (cible != null) cible.cibleeParUneSouris = false;
+        cible = null;
     }
 
     Popup TrouverUnePopup()

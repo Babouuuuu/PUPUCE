@@ -112,4 +112,38 @@ public class InteractionCasesBoss : MonoBehaviour
         bossCaptcha.captchaRobot.SetActive(false);
         bossCaptcha.StartCaptcha();
     }
+
+    // appelée par une souris autonome ou le logo DVD (via Popup.Action) : ils ne font qu'UNE chose a la fois
+    // -> cliquer sur "je ne suis pas un robot", sinon cocher / décocher une case de la grille affichée, sinon cliquer sur "Suivant"
+    public void ActionSouris()
+    {
+        if (bossCaptcha.captchaRobot.activeInHierarchy == true)
+        {
+            CliquerRobot();
+            return;
+        }
+
+        Toggle caseAChanger = CaseAChanger();
+        if (caseAChanger != null) caseAChanger.isOn = !caseAChanger.isOn; // une case par clic
+        else CliquerSuivant(); // tout est bon -> on valide
+    }
+
+    // l'endroit où la souris doit aller pour sa prochaine action (même ordre que ActionSouris)
+    public Transform ElementVise()
+    {
+        if (bossCaptcha.captchaRobot.activeInHierarchy == true) return popup.TrouverBouton(this, "CliquerRobot");
+
+        Toggle caseAChanger = CaseAChanger();
+        if (caseAChanger != null) return InteractionCases.CarreDeLaCase(caseAChanger);
+        return popup.TrouverBouton(this, "CliquerSuivant"); // seul le bouton "Suivant" de la grille affichée est trouvé
+    }
+
+    // la case a changer dans la grille qui est affichée (null si tout est bon)
+    Toggle CaseAChanger()
+    {
+        if (bossCaptcha.captchaCar.activeInHierarchy == true) return InteractionCases.CaseAChanger(casesV, badCasesV);
+        if (bossCaptcha.captchaDog.activeInHierarchy == true) return InteractionCases.CaseAChanger(casesC, badCasesC);
+        if (bossCaptcha.captchaGame.activeInHierarchy == true) return InteractionCases.CaseAChanger(casesG, badCasesG);
+        return null;
+    }
 }

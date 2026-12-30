@@ -12,29 +12,37 @@ public class InteractionMaintenir : MonoBehaviour, IPointerDownHandler, IPointer
     public Image jauge;
 
     bool appuye;
+    bool appuyeParUneSouris; // une souris autonome reste appuyée dessus jusqu'a ce que la jauge soit pleine
     float tempsAppuye;
 
-    public void OnPointerDown(PointerEventData eventData) 
+    public void OnPointerDown(PointerEventData eventData)
     {
         appuye = true;
-    } 
-    public void OnPointerUp(PointerEventData eventData) 
+    }
+    public void OnPointerUp(PointerEventData eventData)
     {
         appuye = false;
     }
 
+    // appelée par une souris autonome (via Popup.Action)
+    public void AppuyerParUneSouris()
+    {
+        appuyeParUneSouris = true;
+    }
+
     void Update()
     {
-        if (appuye) tempsAppuye += Time.deltaTime;
+        if (appuye || appuyeParUneSouris) tempsAppuye += Time.deltaTime;
         else tempsAppuye = 0f; // si on lache on recommence de 0
 
         jauge.fillAmount = tempsAppuye / duree;
 
-        // quand le joueur a fini
+        // quand le joueur (ou la souris) a fini
         if (tempsAppuye >= duree)
         {
             tempsAppuye = 0f;
             appuye = false; // il faudra relâcher et rappuyer pour l'interaction suivante
+            appuyeParUneSouris = false; // pareil pour la souris : une seule interaction
             popup.Interaction();
         }
     }
