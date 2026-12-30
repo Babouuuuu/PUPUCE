@@ -43,6 +43,7 @@ public class BossBugPhase2 : MonoBehaviour
         } 
         GameObject newWiki = Instantiate(wiki, popup.fenetre.transform.position, Quaternion.identity, popup.fenetre.transform);
         newWiki.GetComponent<InteractionCases>().popup = popup;
+        popup.titre.text = "( ◺˰◿ )";
         isWikiOn = true;
     }
 
@@ -59,6 +60,7 @@ public class BossBugPhase2 : MonoBehaviour
         GameObject newCaptcha = Instantiate(captchaSpawn, popup.fenetre.transform.position, Quaternion.identity, popup.fenetre.transform);
         newCaptcha.GetComponent<InteractionCasesBoss>().popup = popup;
         newCaptcha.GetComponent<BossCaptcha>().popupCaptcha = popup;
+        popup.titre.text = "( •̀ ᴖ •́ )";
         isCaptchaOn = true;
     }
 
@@ -88,6 +90,7 @@ public class BossBugPhase2 : MonoBehaviour
         GameObject newGameAd = Instantiate(gameAd, popup.fenetre.transform.position, Quaternion.identity, popup.fenetre.transform);
         newGameAd.GetComponent<PopupGameAd>().popup = popup;
         newGameAd.GetComponentInChildren<Button>().onClick.AddListener(popup.Interaction);
+        popup.titre.text = "(  •̀⤙•́  )";
         isGameAdOn = true;
     }
 
@@ -102,6 +105,7 @@ public class BossBugPhase2 : MonoBehaviour
         newPaint.GetComponent<InterractionPaint>().popup = popup;
         newPaint.GetComponentInChildren<Button>().onClick.AddListener(popup.Interaction);
         newPaint.GetComponent<LayerOrderColor>().canvas = popup.GetComponentInChildren<Canvas>();
+        popup.titre.text = "(ᗒ□ᗕ)";
         isPaintOn = true;
     }
 

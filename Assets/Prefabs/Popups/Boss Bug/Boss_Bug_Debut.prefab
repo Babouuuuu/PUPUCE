@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2253224074025911313}
   - component: {fileID: 1962889440532923259}
   - component: {fileID: 7736181946295856587}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Texte
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,7 +90,7 @@ GameObject:
   - component: {fileID: 6696577919452359027}
   - component: {fileID: 3087919647140064918}
   - component: {fileID: 6539632913121717862}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Question
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -170,7 +170,7 @@ GameObject:
   - component: {fileID: 3500671385877115000}
   - component: {fileID: 1853596210390741421}
   - component: {fileID: 3047345333630728942}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -272,7 +272,7 @@ GameObject:
   - component: {fileID: 3233729617995488012}
   - component: {fileID: 5850697832008005721}
   - component: {fileID: 2606428671729648931}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fenetre
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -351,7 +351,7 @@ GameObject:
   - component: {fileID: 4851308782914518153}
   - component: {fileID: 2002859315691956228}
   - component: {fileID: 5121096515502409786}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Texte
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -431,7 +431,7 @@ GameObject:
   - component: {fileID: 7770552718186146861}
   - component: {fileID: 6313094677015336898}
   - component: {fileID: 5153695658536995132}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BoutonOui
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -565,7 +565,7 @@ GameObject:
   - component: {fileID: 7348612990677041669}
   - component: {fileID: 9209478634134238416}
   - component: {fileID: -8577793003579024996}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boss_Bug_Debut
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -645,7 +645,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -710,7 +710,7 @@ GameObject:
   - component: {fileID: 5313607720179542347}
   - component: {fileID: 6258283654863279626}
   - component: {fileID: 2525140402170115466}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BoutonNon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -842,7 +842,7 @@ GameObject:
   - component: {fileID: 2723279223654390188}
   - component: {fileID: 112703227791773230}
   - component: {fileID: 7811281497888102779}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Titre
   m_TagString: Untagged
   m_Icon: {fileID: 0}

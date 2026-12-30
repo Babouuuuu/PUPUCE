@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5914815251132880807}
   - component: {fileID: 1802713827494128081}
   - component: {fileID: 4051964957261540262}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -114,7 +114,7 @@ GameObject:
   - component: {fileID: 8983895573869868982}
   - component: {fileID: 6453337500521226551}
   - component: {fileID: 7193705209340177677}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Titre
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -181,7 +181,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "B\u0335\u0344\u034C\u0303\u0358\u0342\u030F\u0360\u0342\u030F\u0314\u0304\u0315\u0344\u0308\u034D\u032C\u033A\u0333\u0322\u032B\u0347\u0328\u031F\u033B\u034Eo\u0334\u0308\u0358\u0309\u0340\u034A\u0360\u035D\u0341\u030A\u034A\u030D\u0358\u030B\u0332\u0339\u0324\u033C\u032D\u0349\u033As\u0335\u030F\u030C\u033F\u030B\u031B\u0313\u034B\u0333\u0324\u0359\u031Ds\u0338\u035D\u0346\u034E\u0348\u031D\u035C\u0319\u032A\u0321\u0348\u032E \u0336\u030E\u0347\u0332\u0330\u0321\u0331\u0319\u0327\u0354F\u0335\u034A\u0343\u0358\u0302\u0306\u034C\u030D\u033C\u0329\u0324\u032A\u032Bi\u0336\u035D\u0311\u0302\u0306\u030A\u0323\u032B\u035A\u0330\u0320\u0331\u0317n\u0335\u035B\u030D\u034E\u031F\u0329\u0322\u0330\u0323\u0321\u034E\u035A\u0327\u033C\u032C\u0318a\u0337\u0304\u030F\u0360\u0356\u0325\u0353\u0322\u032E\u0324\u034E\u0320l\u0334\u0357\u0308\u0356\u031F\u032B\u0322\u031C\u0319\u0316\u032E\u0323\u032C\u032F\u032A\u032F\u033A?\u0337\u030C\u0344\u0313\u033D\u0308\u0306\u0303\u035D\u030A\u035B\u034C\u0312\u033D\u0302\u0318\u0321\u0332\u035A\u0339\u0325\u034E\u031F\u0355"
+  m_Text: "( \u2022\u0300 \u1D16 \u2022\u0301 )"
 --- !u!1 &462905949619658097
 GameObject:
   m_ObjectHideFlags: 0
@@ -193,7 +193,7 @@ GameObject:
   - component: {fileID: 119387477127622333}
   - component: {fileID: 5064315542833895562}
   - component: {fileID: 4701772240038929891}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Titre
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -260,7 +260,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "B\u0335\u0344\u034C\u0303\u0358\u0342\u030F\u0360\u0342\u030F\u0314\u0304\u0315\u0344\u0308\u034D\u032C\u033A\u0333\u0322\u032B\u0347\u0328\u031F\u033B\u034Eo\u0334\u0308\u0358\u0309\u0340\u034A\u0360\u035D\u0341\u030A\u034A\u030D\u0358\u030B\u0332\u0339\u0324\u033C\u032D\u0349\u033As\u0335\u030F\u030C\u033F\u030B\u031B\u0313\u034B\u0333\u0324\u0359\u031Ds\u0338\u035D\u0346\u034E\u0348\u031D\u035C\u0319\u032A\u0321\u0348\u032E \u0336\u030E\u0347\u0332\u0330\u0321\u0331\u0319\u0327\u0354F\u0335\u034A\u0343\u0358\u0302\u0306\u034C\u030D\u033C\u0329\u0324\u032A\u032Bi\u0336\u035D\u0311\u0302\u0306\u030A\u0323\u032B\u035A\u0330\u0320\u0331\u0317n\u0335\u035B\u030D\u034E\u031F\u0329\u0322\u0330\u0323\u0321\u034E\u035A\u0327\u033C\u032C\u0318a\u0337\u0304\u030F\u0360\u0356\u0325\u0353\u0322\u032E\u0324\u034E\u0320l\u0334\u0357\u0308\u0356\u031F\u032B\u0322\u031C\u0319\u0316\u032E\u0323\u032C\u032F\u032A\u032F\u033A?\u0337\u030C\u0344\u0313\u033D\u0308\u0306\u0303\u035D\u030A\u035B\u034C\u0312\u033D\u0302\u0318\u0321\u0332\u035A\u0339\u0325\u034E\u031F\u0355"
+  m_Text: "( \u2022\u0300 \u1D16 \u2022\u0301 )"
 --- !u!1 &462932922547628092
 GameObject:
   m_ObjectHideFlags: 0
@@ -273,7 +273,7 @@ GameObject:
   - component: {fileID: 4745165234682408876}
   - component: {fileID: 1990063939038622494}
   - component: {fileID: 5100722699250926975}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -377,7 +377,7 @@ GameObject:
   - component: {fileID: 4295901536899075725}
   - component: {fileID: 1919040933638018087}
   - component: {fileID: 7137552580052319516}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BossPopup_05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -457,7 +457,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -522,7 +522,7 @@ GameObject:
   - component: {fileID: 2263857161543868639}
   - component: {fileID: 4660107035426263031}
   - component: {fileID: 4968123795445403420}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -626,7 +626,7 @@ GameObject:
   - component: {fileID: 3938479583456131562}
   - component: {fileID: 2064413645031021443}
   - component: {fileID: 983029433360134814}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BossPopup_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -706,7 +706,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -772,7 +772,7 @@ GameObject:
   - component: {fileID: 6019198901136358089}
   - component: {fileID: 1461081068409499702}
   - component: {fileID: 7695679583158661538}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BossPopup_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -852,7 +852,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -916,7 +916,7 @@ GameObject:
   - component: {fileID: 4391990811529017076}
   - component: {fileID: 1587274272253005338}
   - component: {fileID: 5906283004256176389}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Titre
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -983,7 +983,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "B\u0335\u0344\u034C\u0303\u0358\u0342\u030F\u0360\u0342\u030F\u0314\u0304\u0315\u0344\u0308\u034D\u032C\u033A\u0333\u0322\u032B\u0347\u0328\u031F\u033B\u034Eo\u0334\u0308\u0358\u0309\u0340\u034A\u0360\u035D\u0341\u030A\u034A\u030D\u0358\u030B\u0332\u0339\u0324\u033C\u032D\u0349\u033As\u0335\u030F\u030C\u033F\u030B\u031B\u0313\u034B\u0333\u0324\u0359\u031Ds\u0338\u035D\u0346\u034E\u0348\u031D\u035C\u0319\u032A\u0321\u0348\u032E \u0336\u030E\u0347\u0332\u0330\u0321\u0331\u0319\u0327\u0354F\u0335\u034A\u0343\u0358\u0302\u0306\u034C\u030D\u033C\u0329\u0324\u032A\u032Bi\u0336\u035D\u0311\u0302\u0306\u030A\u0323\u032B\u035A\u0330\u0320\u0331\u0317n\u0335\u035B\u030D\u034E\u031F\u0329\u0322\u0330\u0323\u0321\u034E\u035A\u0327\u033C\u032C\u0318a\u0337\u0304\u030F\u0360\u0356\u0325\u0353\u0322\u032E\u0324\u034E\u0320l\u0334\u0357\u0308\u0356\u031F\u032B\u0322\u031C\u0319\u0316\u032E\u0323\u032C\u032F\u032A\u032F\u033A?\u0337\u030C\u0344\u0313\u033D\u0308\u0306\u0303\u035D\u030A\u035B\u034C\u0312\u033D\u0302\u0318\u0321\u0332\u035A\u0339\u0325\u034E\u031F\u0355"
+  m_Text: "( \u2022\u0300 \u1D16 \u2022\u0301 )"
 --- !u!1 &3137198612276456757
 GameObject:
   m_ObjectHideFlags: 0
@@ -995,7 +995,7 @@ GameObject:
   - component: {fileID: 8944204215465626223}
   - component: {fileID: 1334174854150592534}
   - component: {fileID: 8406207850613163848}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fenetre
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1072,7 +1072,7 @@ GameObject:
   - component: {fileID: 6836041107425440269}
   - component: {fileID: 7136259690438565712}
   - component: {fileID: 3210397396789485354}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1174,7 +1174,7 @@ GameObject:
   - component: {fileID: 5890959275647885114}
   - component: {fileID: 730354714700632643}
   - component: {fileID: 573264850543709075}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fenetre
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1250,7 +1250,7 @@ GameObject:
   - component: {fileID: 7939747328273563536}
   - component: {fileID: 1902772704407522071}
   - component: {fileID: 7856736540945021135}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fenetre
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1326,7 +1326,7 @@ GameObject:
   - component: {fileID: 6113113588166558193}
   - component: {fileID: 5739903051220421894}
   - component: {fileID: 593377512836159179}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Titre
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1393,7 +1393,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "B\u0335\u0344\u034C\u0303\u0358\u0342\u030F\u0360\u0342\u030F\u0314\u0304\u0315\u0344\u0308\u034D\u032C\u033A\u0333\u0322\u032B\u0347\u0328\u031F\u033B\u034Eo\u0334\u0308\u0358\u0309\u0340\u034A\u0360\u035D\u0341\u030A\u034A\u030D\u0358\u030B\u0332\u0339\u0324\u033C\u032D\u0349\u033As\u0335\u030F\u030C\u033F\u030B\u031B\u0313\u034B\u0333\u0324\u0359\u031Ds\u0338\u035D\u0346\u034E\u0348\u031D\u035C\u0319\u032A\u0321\u0348\u032E \u0336\u030E\u0347\u0332\u0330\u0321\u0331\u0319\u0327\u0354F\u0335\u034A\u0343\u0358\u0302\u0306\u034C\u030D\u033C\u0329\u0324\u032A\u032Bi\u0336\u035D\u0311\u0302\u0306\u030A\u0323\u032B\u035A\u0330\u0320\u0331\u0317n\u0335\u035B\u030D\u034E\u031F\u0329\u0322\u0330\u0323\u0321\u034E\u035A\u0327\u033C\u032C\u0318a\u0337\u0304\u030F\u0360\u0356\u0325\u0353\u0322\u032E\u0324\u034E\u0320l\u0334\u0357\u0308\u0356\u031F\u032B\u0322\u031C\u0319\u0316\u032E\u0323\u032C\u032F\u032A\u032F\u033A?\u0337\u030C\u0344\u0313\u033D\u0308\u0306\u0303\u035D\u030A\u035B\u034C\u0312\u033D\u0302\u0318\u0321\u0332\u035A\u0339\u0325\u034E\u031F\u0355"
+  m_Text: "( \u2022\u0300 \u1D16 \u2022\u0301 )"
 --- !u!1 &4511805281082454036
 GameObject:
   m_ObjectHideFlags: 0
@@ -1405,7 +1405,7 @@ GameObject:
   - component: {fileID: 8289574506797923142}
   - component: {fileID: 6894886223259542412}
   - component: {fileID: 7553939740769333948}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Titre
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1472,7 +1472,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "B\u0335\u0344\u034C\u0303\u0358\u0342\u030F\u0360\u0342\u030F\u0314\u0304\u0315\u0344\u0308\u034D\u032C\u033A\u0333\u0322\u032B\u0347\u0328\u031F\u033B\u034Eo\u0334\u0308\u0358\u0309\u0340\u034A\u0360\u035D\u0341\u030A\u034A\u030D\u0358\u030B\u0332\u0339\u0324\u033C\u032D\u0349\u033As\u0335\u030F\u030C\u033F\u030B\u031B\u0313\u034B\u0333\u0324\u0359\u031Ds\u0338\u035D\u0346\u034E\u0348\u031D\u035C\u0319\u032A\u0321\u0348\u032E \u0336\u030E\u0347\u0332\u0330\u0321\u0331\u0319\u0327\u0354F\u0335\u034A\u0343\u0358\u0302\u0306\u034C\u030D\u033C\u0329\u0324\u032A\u032Bi\u0336\u035D\u0311\u0302\u0306\u030A\u0323\u032B\u035A\u0330\u0320\u0331\u0317n\u0335\u035B\u030D\u034E\u031F\u0329\u0322\u0330\u0323\u0321\u034E\u035A\u0327\u033C\u032C\u0318a\u0337\u0304\u030F\u0360\u0356\u0325\u0353\u0322\u032E\u0324\u034E\u0320l\u0334\u0357\u0308\u0356\u031F\u032B\u0322\u031C\u0319\u0316\u032E\u0323\u032C\u032F\u032A\u032F\u033A?\u0337\u030C\u0344\u0313\u033D\u0308\u0306\u0303\u035D\u030A\u035B\u034C\u0312\u033D\u0302\u0318\u0321\u0332\u035A\u0339\u0325\u034E\u031F\u0355"
+  m_Text: "( \u2022\u0300 \u1D16 \u2022\u0301 )"
 --- !u!1 &4679207369604208527
 GameObject:
   m_ObjectHideFlags: 0
@@ -1484,7 +1484,7 @@ GameObject:
   - component: {fileID: 3071675393598686248}
   - component: {fileID: 4864024374351299061}
   - component: {fileID: 8701728751363127366}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fenetre
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1562,7 +1562,7 @@ GameObject:
   - component: {fileID: 5712897081613015500}
   - component: {fileID: 7946219061206818079}
   - component: {fileID: 6906129808475961955}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BossPopup_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1642,7 +1642,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -1707,7 +1707,7 @@ GameObject:
   - component: {fileID: 3642816381239808820}
   - component: {fileID: 794450935703339377}
   - component: {fileID: 7769547129313414094}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1810,7 +1810,7 @@ GameObject:
   - component: {fileID: 2218472995967311128}
   - component: {fileID: 4882654814342456018}
   - component: {fileID: 8893277115577172803}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1914,7 +1914,7 @@ GameObject:
   - component: {fileID: 716246631753116116}
   - component: {fileID: 5081605846547978491}
   - component: {fileID: 4533943479066273722}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BossPopup_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1994,7 +1994,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -2058,7 +2058,7 @@ GameObject:
   - component: {fileID: 467637995429504390}
   - component: {fileID: 6893487605425649722}
   - component: {fileID: 6734582635664188420}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Titre
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2125,7 +2125,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "B\u0335\u0344\u034C\u0303\u0358\u0342\u030F\u0360\u0342\u030F\u0314\u0304\u0315\u0344\u0308\u034D\u032C\u033A\u0333\u0322\u032B\u0347\u0328\u031F\u033B\u034Eo\u0334\u0308\u0358\u0309\u0340\u034A\u0360\u035D\u0341\u030A\u034A\u030D\u0358\u030B\u0332\u0339\u0324\u033C\u032D\u0349\u033As\u0335\u030F\u030C\u033F\u030B\u031B\u0313\u034B\u0333\u0324\u0359\u031Ds\u0338\u035D\u0346\u034E\u0348\u031D\u035C\u0319\u032A\u0321\u0348\u032E \u0336\u030E\u0347\u0332\u0330\u0321\u0331\u0319\u0327\u0354F\u0335\u034A\u0343\u0358\u0302\u0306\u034C\u030D\u033C\u0329\u0324\u032A\u032Bi\u0336\u035D\u0311\u0302\u0306\u030A\u0323\u032B\u035A\u0330\u0320\u0331\u0317n\u0335\u035B\u030D\u034E\u031F\u0329\u0322\u0330\u0323\u0321\u034E\u035A\u0327\u033C\u032C\u0318a\u0337\u0304\u030F\u0360\u0356\u0325\u0353\u0322\u032E\u0324\u034E\u0320l\u0334\u0357\u0308\u0356\u031F\u032B\u0322\u031C\u0319\u0316\u032E\u0323\u032C\u032F\u032A\u032F\u033A?\u0337\u030C\u0344\u0313\u033D\u0308\u0306\u0303\u035D\u030A\u035B\u034C\u0312\u033D\u0302\u0318\u0321\u0332\u035A\u0339\u0325\u034E\u031F\u0355"
+  m_Text: "( \u2022\u0300 \u1D16 \u2022\u0301 )"
 --- !u!1 &6154151685720536342
 GameObject:
   m_ObjectHideFlags: 0
@@ -2137,7 +2137,7 @@ GameObject:
   - component: {fileID: 60558103500595844}
   - component: {fileID: 6729329002708150636}
   - component: {fileID: 3955216946282707969}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fenetre
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2213,7 +2213,7 @@ GameObject:
   - component: {fileID: 1272880213346545104}
   - component: {fileID: 9203643318249382143}
   - component: {fileID: -1777376254136223650}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boss_Bug_Phase2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2293,7 +2293,7 @@ GameObject:
   - component: {fileID: 1233599055462367816}
   - component: {fileID: 3985077997422462478}
   - component: {fileID: 4833011103031329301}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fenetre
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2371,7 +2371,7 @@ GameObject:
   - component: {fileID: 4768465859888983541}
   - component: {fileID: 4102057866754684081}
   - component: {fileID: 9181231665023034589}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BossPopup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2451,7 +2451,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
