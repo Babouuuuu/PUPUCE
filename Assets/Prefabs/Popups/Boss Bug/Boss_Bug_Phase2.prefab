@@ -2281,7 +2281,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b5069d71f0beab46a9b7a64253effda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossBugDestroy
-  prefabBossNextPhase: {fileID: 5525218867543850957, guid: 8cedb26bf481f5b42bc988e340033301, type: 3}
+  prefabBossNextPhase: {fileID: 4492741119747609607, guid: 9c9db8adf3ad2164590816b23527dcab, type: 3}
 --- !u!1 &7811620799884299384
 GameObject:
   m_ObjectHideFlags: 0

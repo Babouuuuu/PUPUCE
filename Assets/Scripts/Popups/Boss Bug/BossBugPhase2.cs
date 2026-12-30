@@ -54,6 +54,7 @@ public class BossBugPhase2 : MonoBehaviour
             ChooseRandom(popup);
             return;
         } 
+        popup.interactionsNecessaires = 2;
         popup.interactionsRestantes = 2;
         int numero = Random.Range(0, captchas.Count);
         GameObject captchaSpawn = captchas[numero];
@@ -86,6 +87,7 @@ public class BossBugPhase2 : MonoBehaviour
             return;
         } 
         popup.fond.sprite = spriteGameAd;
+        popup.interactionsNecessaires = 7;
         popup.interactionsRestantes = 7;
         GameObject newGameAd = Instantiate(gameAd, popup.fenetre.transform.position, Quaternion.identity, popup.fenetre.transform);
         newGameAd.GetComponent<PopupGameAd>().popup = popup;
@@ -103,7 +105,6 @@ public class BossBugPhase2 : MonoBehaviour
         } 
         GameObject newPaint = Instantiate(paint, popup.fenetre.transform.position, Quaternion.identity, popup.fenetre.transform);
         newPaint.GetComponent<InterractionPaint>().popup = popup;
-        newPaint.GetComponentInChildren<Button>().onClick.AddListener(popup.Interaction);
         newPaint.GetComponent<LayerOrderColor>().canvas = popup.GetComponentInChildren<Canvas>();
         popup.titre.text = "(ᗒ□ᗕ)";
         isPaintOn = true;
