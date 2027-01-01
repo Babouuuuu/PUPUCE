@@ -59,12 +59,26 @@ public class Joueur : MonoBehaviour
         Popup popup = autre.GetComponent<Popup>(); //equivalent dun Cast sur Unreal Engine
         if (popup == null) return; // ce n'est pas une popup (par exemple le logo DVD)
 
-        if (popup != null)
+        // un boss ne disparaît pas quand il nous touche : l'onde de choc le repousse, mais il faut le battre pour finir le niveau
+        if (EstUnBoss(autre) == false)
         {
             popup.Detruire();
         }
 
         GameManager.instance.PerdreUneVie();
+    }
+
+    // appelé en continu tant qu'un collider reste dans le nôtre
+    // un boss collé au joueur lui reprend une vie dès que l'invincibilité est finie
+    void OnTriggerStay2D(Collider2D autre)
+    {
+        if (EstUnBoss(autre)) GameManager.instance.PerdreUneVie();
+    }
+
+    // InParent : le script Boss peut être sur la popup ou sur l'objet qui regroupe tout le boss
+    bool EstUnBoss(Collider2D autre)
+    {
+        return autre.GetComponentInParent<Boss>() != null;
     }
    
 }

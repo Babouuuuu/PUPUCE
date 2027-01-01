@@ -16,7 +16,10 @@ public class ZipBombe : MonoBehaviour
     public float cooldown = 3f;       
     public float distanceImpact = 0.3f; 
     float timer;
-    public float rayonExplosion = 4f;
+    [Tooltip("Toutes les fenêtres touchées par ce rond prennent une interaction (c'est le rond rouge qu'on voit)")]
+    public float rayonExplosion = 3f;
+    [Tooltip("Le rond rouge transparent qui montre la zone")]
+    public GameObject prefabZone;
 
     void Start()
     {
@@ -83,15 +86,16 @@ public class ZipBombe : MonoBehaviour
     void Exploser()
     {
         Vector3 position = cible.transform.position;
+        Sons.Jouer("Explosion");
 
         //dégât de zone
         foreach (Popup popup in new System.Collections.Generic.List<Popup>(Popup.list))
         {
             if (popup == null) continue; // sécurité : popup déjà détruite
 
-            if (Vector3.Distance(position, popup.transform.position) <= rayonExplosion)
+            if (DistanceDeLaFenetre(popup, position) <= rayonExplosion)
             {
-                popup.Interaction();
+                popup.Action(); // une seule interaction par explosion, comme les souris et le logo DVD
             }
         }
         
@@ -101,9 +105,24 @@ public class ZipBombe : MonoBehaviour
             Destroy(explosion, dureeExplosion);
         }
 
+        // le rond rouge : son image fait 1 unité de large -> on l'agrandit au diamètre de l'explosion
+        GameObject zone = Instantiate(prefabZone, position, Quaternion.identity);
+        zone.transform.localScale = Vector3.one * rayonExplosion * 2f;
+
         Destroy(gameObject);
     }
 
+
+    // la distance entre l'explosion et le bord de la fenêtre (0 si l'explosion est dedans)
+    // on ne prend pas le centre de la popup, sinon le rond rouge recouvrirait des fenêtres qui ne sont pas touchées
+    float DistanceDeLaFenetre(Popup popup, Vector2 position)
+    {
+        Rect rect = popup.fenetre.rect;
+        Vector2 point = popup.fenetre.InverseTransformPoint(position); // la position de l'explosion, vue depuis la fenêtre
+        point.x = Mathf.Clamp(point.x, rect.xMin, rect.xMax);
+        point.y = Mathf.Clamp(point.y, rect.yMin, rect.yMax);
+        return Vector2.Distance(position, popup.fenetre.TransformPoint(point));
+    }
 
     void OnDestroy()
     {

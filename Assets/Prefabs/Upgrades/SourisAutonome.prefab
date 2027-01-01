@@ -106,7 +106,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56218459e7318c54e89cc42d43a60b4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PupuceTemp::SourisAutonome
-  delaiEntreDeuxPopups: 2.5
+  delaiEntreDeuxPopups: 2
+  boutDuDoigt: {x: -0.06, y: 0.25}
 --- !u!1 &7204450166767463065
 GameObject:
   m_ObjectHideFlags: 0

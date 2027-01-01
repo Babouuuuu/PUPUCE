@@ -83,19 +83,7 @@ MonoBehaviour:
   m_Group: {fileID: 5863125581331265045}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4831619951720665732}
-        m_TargetAssemblyTypeName: LayerOrderColor, Assembly-CSharp
-        m_MethodName: ChooseGreen
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_IsOn: 0
 --- !u!1 &351405280267394260
 GameObject:
@@ -180,19 +168,7 @@ MonoBehaviour:
   m_Group: {fileID: 5863125581331265045}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4831619951720665732}
-        m_TargetAssemblyTypeName: LayerOrderColor, Assembly-CSharp
-        m_MethodName: ChooseRed
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_IsOn: 1
 --- !u!1 &571173649106327500
 GameObject:
@@ -429,19 +405,7 @@ MonoBehaviour:
   m_Group: {fileID: 5863125581331265045}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4831619951720665732}
-        m_TargetAssemblyTypeName: LayerOrderColor, Assembly-CSharp
-        m_MethodName: ChooseCyan
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_IsOn: 0
 --- !u!1 &1891761662170793175
 GameObject:
@@ -756,19 +720,7 @@ MonoBehaviour:
   m_Group: {fileID: 5863125581331265045}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4831619951720665732}
-        m_TargetAssemblyTypeName: LayerOrderColor, Assembly-CSharp
-        m_MethodName: ChooseBlue
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_IsOn: 0
 --- !u!1 &5119535507263118628
 GameObject:
@@ -783,7 +735,6 @@ GameObject:
   - component: {fileID: 1510847191744977167}
   - component: {fileID: 4564695103257660263}
   - component: {fileID: 5308271212640702497}
-  - component: {fileID: 4831619951720665732}
   m_Layer: 6
   m_Name: Paint
   m_TagString: Untagged
@@ -863,12 +814,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28e2330407c459445be09288508b1f7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterractionPaint
-  isRedColorIn: 0
-  isYellowColorIn: 0
-  isGreenColorIn: 0
-  isCyanColorIn: 0
-  isBlueColorIn: 0
-  isMagentaColorIn: 0
   lineGenerator: {fileID: 5308271212640702497}
   popup: {fileID: 0}
   artPaintPrefab: {fileID: 0}
@@ -885,40 +830,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ea684fea75302e47ba877973326f867, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LineGenerator
-  linePrefabRed: {fileID: 5417445057218191902, guid: c7260fca11ddadf438e27a23444a9204, type: 3}
-  linePrefabYellow: {fileID: 5417445057218191902, guid: 51df6e76370be99448916abc9c75254a, type: 3}
-  linePrefabGreen: {fileID: 5417445057218191902, guid: fa78f3f716183294aa18d089d6cb1f3f, type: 3}
-  linePrefabCyan: {fileID: 5417445057218191902, guid: 85fbacfe68dd67741834d59c71384fe3, type: 3}
-  linePrefabBlue: {fileID: 5417445057218191902, guid: b2b740add37094d4d901489463051049, type: 3}
-  linePrefabMagenta: {fileID: 5417445057218191902, guid: 2f58c6c128493ab42b144d38a25fa272, type: 3}
-  toggleRed: {fileID: 7077309097594124103}
-  toggleYellow: {fileID: 3355739944522318570}
-  toggleGreen: {fileID: 8485514543796814734}
-  toggleCyan: {fileID: 11210469646161585}
-  toggleBlue: {fileID: 3170567876594940788}
-  toggleMagenta: {fileID: 8659449538868000831}
-  image: {fileID: 8394466499027581277}
-  paintingArea: {fileID: 8973538348182263681}
-  interractionPaint: {fileID: 4564695103257660263}
---- !u!114 &4831619951720665732
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5119535507263118628}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0b7433d7e61cf247b6d28091bf66302, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LayerOrderColor
-  rendererRed: {fileID: 3565064928309693642, guid: c7260fca11ddadf438e27a23444a9204, type: 3}
-  rendererYellow: {fileID: 3565064928309693642, guid: 51df6e76370be99448916abc9c75254a, type: 3}
-  rendererGreen: {fileID: 3565064928309693642, guid: fa78f3f716183294aa18d089d6cb1f3f, type: 3}
-  rendererCyan: {fileID: 3565064928309693642, guid: 85fbacfe68dd67741834d59c71384fe3, type: 3}
-  rendererBlue: {fileID: 3565064928309693642, guid: b2b740add37094d4d901489463051049, type: 3}
-  rendererMagenta: {fileID: 3565064928309693642, guid: 2f58c6c128493ab42b144d38a25fa272, type: 3}
-  canvas: {fileID: 0}
+  couleurs:
+  - bouton: {fileID: 7077309097594124103}
+    couleur: {r: 1, g: 0, b: 0, a: 1}
+    utilisee: 0
+  - bouton: {fileID: 3355739944522318570}
+    couleur: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    utilisee: 0
+  - bouton: {fileID: 8485514543796814734}
+    couleur: {r: 0, g: 1, b: 0, a: 1}
+    utilisee: 0
+  - bouton: {fileID: 11210469646161585}
+    couleur: {r: 0, g: 1, b: 1, a: 1}
+    utilisee: 0
+  - bouton: {fileID: 3170567876594940788}
+    couleur: {r: 0, g: 0, b: 1, a: 1}
+    utilisee: 0
+  - bouton: {fileID: 8659449538868000831}
+    couleur: {r: 1, g: 0, b: 1, a: 1}
+    utilisee: 0
+  feuille: {fileID: 8394466499027581277}
+  taille: 100
+  rayonPinceau: 3
 --- !u!1 &5393895667011979119
 GameObject:
   m_ObjectHideFlags: 0
@@ -1077,19 +1010,7 @@ MonoBehaviour:
   m_Group: {fileID: 5863125581331265045}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4831619951720665732}
-        m_TargetAssemblyTypeName: LayerOrderColor, Assembly-CSharp
-        m_MethodName: ChooseYellow
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_IsOn: 0
 --- !u!1 &5796203032780579642
 GameObject:
@@ -1660,19 +1581,7 @@ MonoBehaviour:
   m_Group: {fileID: 5863125581331265045}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4831619951720665732}
-        m_TargetAssemblyTypeName: LayerOrderColor, Assembly-CSharp
-        m_MethodName: ChooseMagenta
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_IsOn: 0
 --- !u!1 &8268833932720475015
 GameObject:
@@ -1911,9 +1820,6 @@ GameObject:
   - component: {fileID: 6299650918523600168}
   - component: {fileID: 4652998928280450083}
   - component: {fileID: 8394466499027581277}
-  - component: {fileID: 7964790869930470543}
-  - component: {fileID: 8973538348182263681}
-  - component: {fileID: 9111717697487346084}
   m_Layer: 6
   m_Name: PaintingArea
   m_TagString: Untagged
@@ -1978,123 +1884,3 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!331 &7964790869930470543
-SpriteMask:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9108254657070359643}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 15d0c3709176029428a0da2f8cecf0b5, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 8b20432fa42e02f4cb63ea825102d056, type: 3}
-  m_MaskAlphaCutoff: 0.2
-  m_FrontSortingLayerID: 0
-  m_BackSortingLayerID: 0
-  m_FrontSortingLayer: 0
-  m_BackSortingLayer: 0
-  m_FrontSortingOrder: 0
-  m_BackSortingOrder: 0
-  m_IsCustomRangeActive: 0
-  m_SpriteSortPoint: 0
-  m_MaskSource: 0
---- !u!114 &8973538348182263681
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9108254657070359643}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6590a33bdaa63b44c944ce3569372911, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PaintingArea
-  paintingMode: 0
-  boxCollider: {fileID: 9111717697487346084}
-  paintingArea: {fileID: 8394466499027581277}
---- !u!61 &9111717697487346084
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9108254657070359643}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 3.9384615, y: 3.9384615}
-  m_EdgeRadius: 0

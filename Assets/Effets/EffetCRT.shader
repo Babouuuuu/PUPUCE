@@ -5,7 +5,7 @@
 // Il ajoute : les couleurs qui bavent vers les bords (aberration chromatique), les lignes de balayage,
 // la grille de phosphores rouge/vert/bleu et un peu de neige.
 // Il est animé en permanence : neige, lignes qui tremblent, scintillement et bande lumineuse qui défile.
-// Il dessine aussi le malus "Écran qui lag" (voir MalusLag.cs).
+// Il dessine aussi le malus "Écran qui lag" (voir MalusLag.cs) et le glitch de fin de niveau (voir EcranVictoire.cs).
 // Il est appliqué à tout l'écran par le "Renderer2D" (Assets/Settings/Renderer2D.asset > Renderer Features).
 Shader "Pupuce/EffetCRT"
 {
@@ -59,9 +59,10 @@ Shader "Pupuce/EffetCRT"
             float _Respiration;
             float _Vignette;
 
-            // Ces deux-là ne sont pas dans Properties : ce sont des variables globales envoyées par le GameManager
+            // Celles-là ne sont pas dans Properties : ce sont des variables globales envoyées par les scripts (GameManager, EcranVictoire)
             float _TempsEcran;    // le temps réel, qui continue quand le jeu est en pause (contrairement à _Time)
             float _LagHorizontal; // la force du malus de lag (0 = pas de lag)
+            float _Glitch;        // la force du glitch de fin de niveau (0 = rien, 1 = l'ordinateur est mort)
 
             // Nombres pseudo-aléatoires (toujours le même résultat pour le même point)
             float Hasard2(float2 p)
@@ -94,6 +95,26 @@ Shader "Pupuce/EffetCRT"
                 if (Hasard2(float2(bande, instant)) < 0.35) return 0.0; // certaines bandes restent en place
 
                 return (Hasard2(float2(bande, instant + 9.0)) - 0.5) * 0.08 * _LagHorizontal;
+            }
+
+            // Glitch de fin de niveau : des bandes et des blocs de l'image sont lus au mauvais endroit.
+            // Renvoie le décalage du pixel (en largeurs et hauteurs d'écran). Tout change 10 fois par seconde.
+            float2 DecalageDuGlitch(float2 uv)
+            {
+                float instant = floor(_TempsEcran * 10.0);
+                float2 decalage = 0.0;
+
+                // des bandes horizontales partent sur le côté : plus nombreuses et plus loin quand la force monte
+                float bande = floor(uv.y * lerp(6.0, 30.0, Hasard2(float2(instant, 3.0))));
+                if (Hasard2(float2(bande, instant)) < 0.6 * _Glitch)
+                    decalage.x += (Hasard2(float2(bande, instant + 9.0)) - 0.5) * 0.3 * _Glitch;
+
+                // des blocs recopient un autre morceau de l'écran, comme une vidéo abîmée
+                float2 bloc = floor(uv * float2(16.0, 9.0) * lerp(0.6, 1.6, Hasard2(float2(instant, 31.0))));
+                if (Hasard3(float3(bloc, instant)) < 0.22 * _Glitch)
+                    decalage += (float2(Hasard3(float3(bloc, instant + 5.0)), Hasard3(float3(bloc, instant + 7.0))) - 0.5) * 0.5;
+
+                return decalage;
             }
 
             // Lit une couleur de l'image du jeu, convertie en "couleurs d'écran" (sRGB) comme dans Figma
@@ -156,6 +177,9 @@ Shader "Pupuce/EffetCRT"
                 float lag = DecalageDuLag(uv.y);
                 if (lag != 0.0) p.x = frac(p.x + lag);
 
+                // Fin de niveau : pareil, mais dans tous les sens
+                if (_Glitch > 0.0) p = frac(p + DecalageDuGlitch(uv));
+
                 // 2. Aberration chromatique : rouge, vert et bleu sont lus à des endroits un peu différents,
                 //    de plus en plus écartés en s'éloignant du centre de l'écran (celui-ci reste donc fixé à l'écran)
                 float2 aspect = float2(dims.x / dims.y, 1.0);
@@ -166,7 +190,17 @@ Shader "Pupuce/EffetCRT"
                 float eloignement = saturate(rayon / sqrt(2.0));
                 float respiration = 1.0 + _Respiration * sin(t * 1.3) * sin(t * 0.7 + 1.0); // l'écart varie doucement
                 float2 decalage = direction * _Aberration * respiration * echelle * (0.72 + 0.48 * eloignement) * texel;
+                decalage.x += _Glitch * 22.0 * echelle * texel.x; // le glitch sépare franchement le rouge et le bleu
                 float3 couleur = float3(Lire(p + decalage).r, Lire(p).g, Lire(p - decalage).b);
+
+                // Glitch : quelques petits blocs ont les couleurs mélangées ou inversées
+                if (_Glitch > 0.0)
+                {
+                    float3 bloc = float3(floor(uv * float2(32.0, 24.0)), floor(_TempsEcran * 6.0));
+                    float tirage = Hasard3(bloc);
+                    if (tirage < 0.05 * _Glitch) couleur = 1.0 - couleur;
+                    else if (tirage < 0.13 * _Glitch) couleur = couleur.gbr * float3(1.2, 0.5, 1.4);
+                }
 
                 // 3. Lignes de balayage horizontales
                 float force = _Balayage * lerp(0.6, 1.0, smoothstep(1.0, 2.5, tailleBalayage));
@@ -187,7 +221,7 @@ Shader "Pupuce/EffetCRT"
                 float blanc = Hasard3(float3(grain, image));
                 float souffle = Hasard2(float2(floor(surLaMap.y / tailleNeige), image * 1.7)) - 0.5;
                 float neige = saturate(blanc + souffle * 0.35);
-                couleur = lerp(couleur, neige, saturate(_Neige) * 0.55);
+                couleur = lerp(couleur, neige, saturate(_Neige + 0.4 * _Glitch) * 0.55);
                 couleur *= 1.0 + (blanc - 0.5) * _Neige * 0.25;
 
                 // 6. La lumière de l'écran : la bande qui défile, le scintillement et les coins sombres

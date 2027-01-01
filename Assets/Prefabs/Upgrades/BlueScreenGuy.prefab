@@ -106,10 +106,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e78e9aed45f444b438d345f0a8591d0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueScreenGuy
-  rotatingSpeed: 50
+  rotatingSpeed: 120
   offsetPlayerX: 0
   offsetPlayerY: 3
-  dureeBlocage: 0.5
+  dureeBlocage: 0.8
+  margeMonde: 0.8
   playerFollower: {fileID: 5914231794471798643}
 --- !u!61 &5457703216095158927
 BoxCollider2D:
@@ -184,7 +185,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -3.11, y: 0.25, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2585828340135216572}

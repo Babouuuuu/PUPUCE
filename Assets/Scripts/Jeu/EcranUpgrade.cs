@@ -16,6 +16,8 @@ public class EcranUpgrade : MonoBehaviour
         public GameObject prefab;
         [Tooltip("qty max stackable")]
         public int quantiteMax = 3;
+        [Tooltip("Proposée seulement à partir de ce niveau du jeu")]
+        public int niveauMinimum = 1;
         [HideInInspector] public int quantite; // combien de fois on l'a déjà pris
     }
 
@@ -67,6 +69,7 @@ public class EcranUpgrade : MonoBehaviour
         else malusTires = new List<TypeUpgrade>();
 
         gameObject.SetActive(true);
+        Sons.Jouer("Upgrade");
         // Le jeu est en pause (Time.timeScale = 0) : on utilise donc le temps "non mis à l'échelle"
         heureOuverture = Time.unscaledTime;
 
@@ -79,6 +82,7 @@ public class EcranUpgrade : MonoBehaviour
     {
         if (ClicTropRapide()) return;
         Installer(upgradesTirees[numeroCarte]);
+        Sons.Jouer("Installer");
         gameObject.SetActive(false);
         GameManager.instance.UpgradeChoisie();
     }
@@ -89,6 +93,7 @@ public class EcranUpgrade : MonoBehaviour
     {
         if (ClicTropRapide()) return;
         Installer(malusTires[numeroCarte]);
+        Sons.Jouer("Malus");
         GameManager.instance.upgradesEnAttente++;
         prochainEcranSansMalus = true; // l'écran de l'upgrade en plus ne proposera pas de malus
         AfficherCartes(cartesMalus, new List<TypeUpgrade>()); // une liste vide cache les cartes : un seul malus par écran
@@ -96,11 +101,11 @@ public class EcranUpgrade : MonoBehaviour
 
     List<TypeUpgrade> TirerAuHasard(TypeUpgrade[] liste, int nombre)
     {
-        // on garde seulement ceux qui n'ont pas atteint leur limite
+        // on garde seulement ceux du niveau qui n'ont pas atteint leur limite
         List<TypeUpgrade> disponibles = new List<TypeUpgrade>();
         foreach (TypeUpgrade type in liste)
         {
-            if (type.quantite < type.quantiteMax) disponibles.Add(type);
+            if (EstDansCeNiveau(type) && type.quantite < type.quantiteMax) disponibles.Add(type);
         }
 
         // tirage sans remise : ce qui est tiré sort de la liste donc impossible de l'avoir 2 fois
@@ -120,9 +125,14 @@ public class EcranUpgrade : MonoBehaviour
         int restantes = 0;
         foreach (TypeUpgrade type in upgrades)
         {
-            restantes += type.quantiteMax - type.quantite;
+            if (EstDansCeNiveau(type)) restantes += type.quantiteMax - type.quantite;
         }
         return restantes;
+    }
+
+    bool EstDansCeNiveau(TypeUpgrade type)
+    {
+        return GameManager.instance.numeroNiveau >= type.niveauMinimum;
     }
 
     void AfficherCartes(Carte[] cartes, List<TypeUpgrade> tirage)

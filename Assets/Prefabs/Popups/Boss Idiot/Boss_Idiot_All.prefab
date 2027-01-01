@@ -382,6 +382,7 @@ GameObject:
   - component: {fileID: 8003541984583421787}
   - component: {fileID: 953340462109008466}
   - component: {fileID: 5953474381184710839}
+  - component: {fileID: 6160873702698601951}
   m_Layer: 10
   m_Name: Boss_Idiot_6
   m_TagString: Untagged
@@ -574,6 +575,7 @@ MonoBehaviour:
   titre: {fileID: 6670256060953526001}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -606,6 +608,18 @@ MonoBehaviour:
   delai: 0.5
   spriteWhite: {fileID: 7680820834086852892, guid: 6918ca8f04aebb141a5ee7ccfcee3b67, type: 3}
   spriteBlack: {fileID: 4349915267927364619, guid: 0db012b2bc977c54c98c4b3e7ed5d502, type: 3}
+--- !u!114 &6160873702698601951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 538578266208133686}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
 --- !u!1 &575786626508630829
 GameObject:
   m_ObjectHideFlags: 0
@@ -622,6 +636,7 @@ GameObject:
   - component: {fileID: 1344366158780891332}
   - component: {fileID: 3339630189718175321}
   - component: {fileID: 8438934853564939600}
+  - component: {fileID: 1141879823356277649}
   m_Layer: 10
   m_Name: Boss_Idiot_1
   m_TagString: Untagged
@@ -814,6 +829,7 @@ MonoBehaviour:
   titre: {fileID: 1495039578068623952}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -846,6 +862,18 @@ MonoBehaviour:
   delai: 0.5
   spriteWhite: {fileID: 7680820834086852892, guid: 6918ca8f04aebb141a5ee7ccfcee3b67, type: 3}
   spriteBlack: {fileID: 4349915267927364619, guid: 0db012b2bc977c54c98c4b3e7ed5d502, type: 3}
+--- !u!114 &1141879823356277649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575786626508630829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
 --- !u!1 &796361513777528427
 GameObject:
   m_ObjectHideFlags: 0
@@ -1176,6 +1204,7 @@ GameObject:
   - component: {fileID: 7622276619904899820}
   - component: {fileID: 1913962084828818645}
   - component: {fileID: 5468620512279821098}
+  - component: {fileID: 1970587981712017467}
   m_Layer: 10
   m_Name: Boss_Idiot_11
   m_TagString: Untagged
@@ -1368,6 +1397,7 @@ MonoBehaviour:
   titre: {fileID: 7110496341117903219}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -1400,6 +1430,18 @@ MonoBehaviour:
   delai: 0.5
   spriteWhite: {fileID: 7680820834086852892, guid: 6918ca8f04aebb141a5ee7ccfcee3b67, type: 3}
   spriteBlack: {fileID: 4349915267927364619, guid: 0db012b2bc977c54c98c4b3e7ed5d502, type: 3}
+--- !u!114 &1970587981712017467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1378532836268227493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
 --- !u!1 &1626413533894310789
 GameObject:
   m_ObjectHideFlags: 0
@@ -1915,6 +1957,7 @@ GameObject:
   - component: {fileID: 3695850164017067054}
   - component: {fileID: 2501627110314724036}
   - component: {fileID: 8973408328275362293}
+  - component: {fileID: 7635374032115771007}
   m_Layer: 10
   m_Name: Boss_Idiot_5
   m_TagString: Untagged
@@ -2107,6 +2150,7 @@ MonoBehaviour:
   titre: {fileID: 1078458346063437696}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -2139,6 +2183,18 @@ MonoBehaviour:
   delai: 0.5
   spriteWhite: {fileID: 7680820834086852892, guid: 6918ca8f04aebb141a5ee7ccfcee3b67, type: 3}
   spriteBlack: {fileID: 4349915267927364619, guid: 0db012b2bc977c54c98c4b3e7ed5d502, type: 3}
+--- !u!114 &7635374032115771007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2639376286098042119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
 --- !u!1 &2796139324949210503
 GameObject:
   m_ObjectHideFlags: 0
@@ -2482,6 +2538,7 @@ GameObject:
   - component: {fileID: 5264433307260544468}
   - component: {fileID: 3164644861853366511}
   - component: {fileID: 7954274835353126943}
+  - component: {fileID: 768459803130648258}
   m_Layer: 10
   m_Name: Boss_Idiot_8
   m_TagString: Untagged
@@ -2674,6 +2731,7 @@ MonoBehaviour:
   titre: {fileID: 306244771168668790}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -2706,6 +2764,18 @@ MonoBehaviour:
   delai: 0.5
   spriteWhite: {fileID: 7680820834086852892, guid: 6918ca8f04aebb141a5ee7ccfcee3b67, type: 3}
   spriteBlack: {fileID: 4349915267927364619, guid: 0db012b2bc977c54c98c4b3e7ed5d502, type: 3}
+--- !u!114 &768459803130648258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2840499832139584484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
 --- !u!1 &2915584364983137733
 GameObject:
   m_ObjectHideFlags: 0
@@ -3431,6 +3501,7 @@ GameObject:
   - component: {fileID: 7781655290648949314}
   - component: {fileID: 535987161484870759}
   - component: {fileID: 2338076420950928156}
+  - component: {fileID: 8315839748055528922}
   m_Layer: 10
   m_Name: Boss_Idiot_Head
   m_TagString: Untagged
@@ -3607,6 +3678,7 @@ MonoBehaviour:
   titre: {fileID: 8015442009944530574}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -3639,6 +3711,18 @@ MonoBehaviour:
   delai: 0.5
   spriteWhite: {fileID: 7680820834086852892, guid: 6918ca8f04aebb141a5ee7ccfcee3b67, type: 3}
   spriteBlack: {fileID: 4349915267927364619, guid: 0db012b2bc977c54c98c4b3e7ed5d502, type: 3}
+--- !u!114 &8315839748055528922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3458526267196439661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
 --- !u!1 &3729541144253888381
 GameObject:
   m_ObjectHideFlags: 0
@@ -4096,6 +4180,7 @@ GameObject:
   - component: {fileID: 2154803657258397032}
   - component: {fileID: 250348536776000732}
   - component: {fileID: 5973813502830832291}
+  - component: {fileID: 6049982309920288657}
   m_Layer: 10
   m_Name: Boss_Idiot_12
   m_TagString: Untagged
@@ -4288,6 +4373,7 @@ MonoBehaviour:
   titre: {fileID: 5971519740612498926}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -4320,6 +4406,18 @@ MonoBehaviour:
   delai: 0.5
   spriteWhite: {fileID: 7680820834086852892, guid: 6918ca8f04aebb141a5ee7ccfcee3b67, type: 3}
   spriteBlack: {fileID: 4349915267927364619, guid: 0db012b2bc977c54c98c4b3e7ed5d502, type: 3}
+--- !u!114 &6049982309920288657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4246277841638749164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
 --- !u!1 &4248592982301113965
 GameObject:
   m_ObjectHideFlags: 0
@@ -4518,6 +4616,7 @@ GameObject:
   - component: {fileID: 3101754404754755533}
   - component: {fileID: 7245144837540063045}
   - component: {fileID: 2580973411521127124}
+  - component: {fileID: 8222858297656713010}
   m_Layer: 10
   m_Name: Boss_Idiot_2
   m_TagString: Untagged
@@ -4710,6 +4809,7 @@ MonoBehaviour:
   titre: {fileID: 1160919712152103586}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -4742,6 +4842,18 @@ MonoBehaviour:
   delai: 0.5
   spriteWhite: {fileID: 7680820834086852892, guid: 6918ca8f04aebb141a5ee7ccfcee3b67, type: 3}
   spriteBlack: {fileID: 4349915267927364619, guid: 0db012b2bc977c54c98c4b3e7ed5d502, type: 3}
+--- !u!114 &8222858297656713010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4452319070250230884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
 --- !u!1 &4644125316928451883
 GameObject:
   m_ObjectHideFlags: 0
@@ -5126,6 +5238,7 @@ GameObject:
   - component: {fileID: 6914830153125859664}
   - component: {fileID: 7015395188765836529}
   - component: {fileID: 8178162388637406725}
+  - component: {fileID: 6309433847696844668}
   m_Layer: 10
   m_Name: Boss_Idiot_3
   m_TagString: Untagged
@@ -5318,6 +5431,7 @@ MonoBehaviour:
   titre: {fileID: 9000418086581368700}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -5350,6 +5464,18 @@ MonoBehaviour:
   delai: 0.5
   spriteWhite: {fileID: 7680820834086852892, guid: 6918ca8f04aebb141a5ee7ccfcee3b67, type: 3}
   spriteBlack: {fileID: 4349915267927364619, guid: 0db012b2bc977c54c98c4b3e7ed5d502, type: 3}
+--- !u!114 &6309433847696844668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5059279740393924350}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
 --- !u!1 &5110789284012687701
 GameObject:
   m_ObjectHideFlags: 0
@@ -5469,6 +5595,7 @@ GameObject:
   - component: {fileID: 7044398236949492002}
   - component: {fileID: 6253059787986612809}
   - component: {fileID: 6184395870591222186}
+  - component: {fileID: 4683558128979516015}
   m_Layer: 10
   m_Name: Boss_Idiot_4
   m_TagString: Untagged
@@ -5661,6 +5788,7 @@ MonoBehaviour:
   titre: {fileID: 4496762781935440189}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -5693,6 +5821,18 @@ MonoBehaviour:
   delai: 0.5
   spriteWhite: {fileID: 7680820834086852892, guid: 6918ca8f04aebb141a5ee7ccfcee3b67, type: 3}
   spriteBlack: {fileID: 4349915267927364619, guid: 0db012b2bc977c54c98c4b3e7ed5d502, type: 3}
+--- !u!114 &4683558128979516015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5344592197976490408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
 --- !u!1 &5483597963681315986
 GameObject:
   m_ObjectHideFlags: 0
@@ -5788,6 +5928,7 @@ GameObject:
   - component: {fileID: 9083844378318405099}
   - component: {fileID: 8142324894615500755}
   - component: {fileID: 2735093828278659714}
+  - component: {fileID: 3579089204541510388}
   m_Layer: 10
   m_Name: Boss_Idiot_9
   m_TagString: Untagged
@@ -5980,6 +6121,7 @@ MonoBehaviour:
   titre: {fileID: 5139146416486123541}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -6012,6 +6154,18 @@ MonoBehaviour:
   delai: 0.5
   spriteWhite: {fileID: 7680820834086852892, guid: 6918ca8f04aebb141a5ee7ccfcee3b67, type: 3}
   spriteBlack: {fileID: 4349915267927364619, guid: 0db012b2bc977c54c98c4b3e7ed5d502, type: 3}
+--- !u!114 &3579089204541510388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5545926487648783057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
 --- !u!1 &5603876340082775121
 GameObject:
   m_ObjectHideFlags: 0
@@ -7893,6 +8047,7 @@ GameObject:
   - component: {fileID: 443218115108686279}
   - component: {fileID: 677802620368037438}
   - component: {fileID: 6104226606081956404}
+  - component: {fileID: 8118111155562520609}
   m_Layer: 10
   m_Name: Boss_Idiot_7
   m_TagString: Untagged
@@ -8085,6 +8240,7 @@ MonoBehaviour:
   titre: {fileID: 310494027037441000}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -8117,6 +8273,18 @@ MonoBehaviour:
   delai: 0.5
   spriteWhite: {fileID: 7680820834086852892, guid: 6918ca8f04aebb141a5ee7ccfcee3b67, type: 3}
   spriteBlack: {fileID: 4349915267927364619, guid: 0db012b2bc977c54c98c4b3e7ed5d502, type: 3}
+--- !u!114 &8118111155562520609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7788437812764363107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
 --- !u!1 &7794068023232714951
 GameObject:
   m_ObjectHideFlags: 0
@@ -8761,6 +8929,7 @@ GameObject:
   - component: {fileID: 1391064675364250422}
   - component: {fileID: 5785541437455429711}
   - component: {fileID: 8633589397840197681}
+  - component: {fileID: 9174000611502871455}
   m_Layer: 10
   m_Name: Boss_Idiot_10
   m_TagString: Untagged
@@ -8953,6 +9122,7 @@ MonoBehaviour:
   titre: {fileID: 8248653187453321075}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -8985,6 +9155,18 @@ MonoBehaviour:
   delai: 0.5
   spriteWhite: {fileID: 7680820834086852892, guid: 6918ca8f04aebb141a5ee7ccfcee3b67, type: 3}
   spriteBlack: {fileID: 4349915267927364619, guid: 0db012b2bc977c54c98c4b3e7ed5d502, type: 3}
+--- !u!114 &9174000611502871455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8389396827830618606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
 --- !u!1 &8428507335160943498
 GameObject:
   m_ObjectHideFlags: 0

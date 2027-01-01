@@ -1,32 +1,15 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+// la popup qui revend le dessin que le joueur a fait pendant le boss Paint
 public class MasterpieceArt : MonoBehaviour
 {
-    public Canvas canvas;
-    public Image image;
-    public Image paintingArea; 
-    private bool hasInstantiated = false;
+    public static Sprite chefDoeuvre; // rempli par InterractionPaint quand le boss est battu
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public Image image;
+
     void Start()
     {
-        canvas.sortingOrder = 1;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        if (paintingArea == null)
-        {
-            paintingArea = FindAnyObjectByType<PaintingArea>().paintingArea;
-            return;
-        }
-        else if (!hasInstantiated && paintingArea != null)
-        {
-            Image artPaint = Instantiate(paintingArea, image.transform.position, Quaternion.identity);
-            artPaint.transform.SetParent(image.transform);
-            hasInstantiated = true;
-        }
+        if (chefDoeuvre != null) image.sprite = chefDoeuvre;
     }
 }

@@ -106,8 +106,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e4fd8e191946e14d88015aeea4b67ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PupuceTemp::Clippy
-  vitesse: 6
-  dureeBlocage: 3
+  vitesse: 9
+  dureeBlocage: 4
 --- !u!1 &8910119603866636003
 GameObject:
   m_ObjectHideFlags: 0

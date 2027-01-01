@@ -7620,6 +7620,7 @@ GameObject:
   - component: {fileID: 1656271176230669569}
   - component: {fileID: -2253957093668875529}
   - component: {fileID: 8274848781745830872}
+  - component: {fileID: 7383455669489677986}
   m_Layer: 6
   m_Name: Boss_Captcha
   m_TagString: Untagged
@@ -7736,6 +7737,7 @@ MonoBehaviour:
   titre: {fileID: 7907683244126566398}
   cibleeParUneSouris: 1
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -7806,6 +7808,18 @@ MonoBehaviour:
   - {fileID: 1287025229178549290}
   - {fileID: 3786627584961643832}
   bossCaptcha: {fileID: -2253957093668875529}
+--- !u!114 &7383455669489677986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8322870660480292481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
 --- !u!1 &8338545582991705569
 GameObject:
   m_ObjectHideFlags: 0

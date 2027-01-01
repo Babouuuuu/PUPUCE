@@ -109,6 +109,9 @@ public class BossBugPhase3Popup : MonoBehaviour
 
     void OnDestroy()
     {
+        // la scène est en train de se fermer (retour au menu, rejouer...) -> on ne fait plus rien apparaître, il n'y a plus de caméra
+        if (gameObject.scene.isLoaded == false) return;
+
         if(bossBugPhase3 == null) return;
         bossBugPhase3.SpawnPhase3();
     }

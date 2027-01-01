@@ -10,6 +10,8 @@ public class SourisAutonome : MonoBehaviour
 
     Popup cible;
     float heureDuClic; // le moment où la souris arrive sur sa cible et clique
+    bool resteAppuyee; // pour les boutons a maintenir et les sliders, la souris reste sur la popup
+    float finAppui;    // le moment où elle relâche
     SpriteRenderer sprite;
     bool bloquee;
     float finBlocage;
@@ -32,7 +34,13 @@ public class SourisAutonome : MonoBehaviour
         // pas de cible -> on en cherche une nouvelle
         if (cible == null)
         {
-            resteAppuyee = false; // la popup a été fermée pendant qu'on appuyait dessus
+            // la popup a été fermée pendant qu'on appuyait dessus -> l'interaction est finie
+            if (resteAppuyee)
+            {
+                Relacher();
+                return;
+            }
+
             cible = TrouverUnePopup();
             if (cible == null) return; // aucune popup à l'écran donc on ne fait rien
         
@@ -40,7 +48,7 @@ public class SourisAutonome : MonoBehaviour
             heureDuClic = Time.time + delaiEntreDeuxPopups; // le trajet commence maintenant
         }
 
-        // l'endroit exact où la souris va agir : la case a cocher, le bon bouton, la poignée du slider...
+        // l'endroit exact ou la souris va agir
         // il est recalculé a chaque frame car la popup avance et la poignée du slider bouge
         Vector3 element = CentreDe(cible.ElementVise());
 
@@ -53,11 +61,10 @@ public class SourisAutonome : MonoBehaviour
         }
 
         // rotation du sprite pour que le doigt soit tourné vers l'élément
-        // seulement de loin : de près la main tournerait sur elle même car le doigt n'est pas au centre du sprite
         Vector2 versLElement = element - transform.position;
         if (versLElement.magnitude > 0.5f) transform.up = versLElement;
 
-        // c'est le bout du doigt qui doit arriver sur l'élément, pas le centre de la main
+        // c'est le bout du doigt qui doit arriver sur l'élément
         Vector3 destination = PositionPourViser(element);
         Vector2 versLaCible = destination - transform.position;
 
@@ -70,13 +77,18 @@ public class SourisAutonome : MonoBehaviour
         // la quand le temps est fini on click -> UNE seule interaction (cocher une case, un bouton, maintenir...)
         if (Time.time >= heureDuClic)
         {
-            cible.cibleeParUneSouris = false;
-            cible.Action();
-            cible = null;
-            if (GameManager.instance.malwareActif == true)
+            float dureeAppui = cible.Action();
+            Sons.Jouer("ClicSouris");
+
+            if (dureeAppui > 0f)
             {
-                Bloquer();
-                Debug.Log("Bloquer");
+                // bouton a maintenir ou slider
+                resteAppuyee = true;
+                finAppui = Time.time + dureeAppui;
+            }
+            else
+            {
+                Relacher();
             }
         }
     }
@@ -109,6 +121,13 @@ public class SourisAutonome : MonoBehaviour
         resteAppuyee = false;
         if (cible != null) cible.cibleeParUneSouris = false;
         cible = null;
+
+        // malus Malware
+        if (GameManager.instance.malwareActif == true)
+        {
+            Bloquer();
+            Debug.Log("Bloquer");
+        }
     }
 
     Popup TrouverUnePopup()

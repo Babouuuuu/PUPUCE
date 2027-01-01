@@ -47,7 +47,7 @@ public class YouAreAnIdiot : MonoBehaviour
             direction.y = -direction.y;
         }
 
-        rb.linearVelocity = direction * vitesse;
+        rb.linearVelocity = direction * GameManager.instance.AvecMalusVitesse(vitesse);
 
         popup.bloquee = true;
     }

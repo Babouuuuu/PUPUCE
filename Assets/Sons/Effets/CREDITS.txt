@@ -1,0 +1,47 @@
+SONS DU JEU : D'OU ILS VIENNENT
+
+Les sons ont été coupés et leur volume a été réglé pour le jeu.
+Les licences "Attribution" demandent de citer l'auteur : garder ce fichier, et mettre ces noms dans les crédits si le jeu est publié.
+
+
+CHOISIS PAR L'EQUIPE (source et licence à compléter)
+
+  Erreur.wav
+  GameOver.wav
+  PopupFermee.wav
+  Reussite.wav
+  Upgrade.wav        le fichier d'origine s'appelle "Apple Pay Sound effect", de Inkurdin
+  Victoire.wav
+  ViePerdue.wav
+  Musiques/Theme.mp3
+  Musiques/Credits.mp3
+
+
+SON SYSTEME
+
+KDE, sons Oxygen de Nuno Filipe Povoa (2008) - licence LGPL 3.0
+https://github.com/KDE/oxygen-sounds
+  Malus.wav          KDE-Sys-App-Negative
+
+
+VRAIS ENREGISTREMENTS
+
+Wikimedia Commons - licence CC0 (domaine public)
+https://commons.wikimedia.org
+  Clic.wav           "Computer mouse single click" de Darklanlan
+  ClicSouris.wav     "Computer mouse right click" de Darklanlan
+  Installer.wav      "Floppy drive sounds" de AlepouTheFox
+
+SoundBible - domaine public
+https://soundbible.com
+  Boss.wav           "Modem" de KP              https://soundbible.com/1701-Modem.html
+  Blocage.wav        "Tape Deck" de stephan     https://soundbible.com/1549-Tape-Deck.html
+  Rafale.wav         "Wind" de Stilgar          https://soundbible.com/1247-Wind.html
+
+SoundBible - licence Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/)
+  Glitch.wav         "CD Skipping" de Mike Koenig         https://soundbible.com/1195-CD-Skipping.html
+  Explosion.wav      "Grenade Explosion" de Mike Koenig   https://soundbible.com/1467-Grenade-Explosion.html
+  Teleportation.wav  "Short Circuit" de Mike Koenig       https://soundbible.com/1320-Short-Circuit.html
+  Vent.wav           "Wind Blowing" de Mike Koenig        https://soundbible.com/2125-Wind-Blowing.html
+  Interaction.wav    "Click2" de Sebastian                https://soundbible.com/1705-Click2.html
+  Rebond.wav         "Ball Bounce" de Popup Pixels        https://soundbible.com/1626-Ball-Bounce.html

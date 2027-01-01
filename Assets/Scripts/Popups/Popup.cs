@@ -31,6 +31,7 @@ public class Popup : MonoBehaviour
     [HideInInspector] public string titreDeBase;
     Color couleurDuFond;
     Rigidbody2D rb;
+    PopupAutonome autonome; //seulement sur les popups qui se déplacent toutes seules
     float finBlocage;
     float finTremblement;
     Vector2 attraction; // ce que la tornade ajoute au déplacement de la popup
@@ -43,24 +44,22 @@ public class Popup : MonoBehaviour
     {
         // au start on initialise les variables des components et parametres
         rb = GetComponent<Rigidbody2D>();
+        autonome = GetComponent<PopupAutonome>();
         interactionsRestantes = interactionsNecessaires;
         titreDeBase = titre.text;
         couleurDuFond = fond.color;
         MettreAJourTitre();
-
-        if (GameManager.instance.vitesseActif == true)
-        {
-            vitesse = vitesse * GameManager.instance.vitesseMultiplier;
-        }
     }
 
     void FixedUpdate()
     {
         if (bloquee) return; // si la popup a le statut bloquee alors elle skip le deplacement
 
-        // avance vers le joueur
-        Vector2 versLeJoueur = GameManager.instance.joueur.transform.position - transform.position;
-        rb.linearVelocity = versLeJoueur.normalized * vitesse + attraction;
+        // avance vers le joueur  sauf si c une popups autonomes
+        Vector2 direction = GameManager.instance.joueur.transform.position - transform.position;
+        if (autonome != null) direction = autonome.direction;
+        // le malus Vitesse est appliqué ici et pas dans le Start pour que les popups déja a l'écran accélèrent aussi
+        rb.linearVelocity = direction.normalized * GameManager.instance.AvecMalusVitesse(vitesse) + attraction;
         attraction = Vector2.zero; // la tornade la redonne à chaque pas de physique tant que la popup est dans son rayon
     }
 
@@ -69,12 +68,13 @@ public class Popup : MonoBehaviour
         if (bloquee && Time.time >= finBlocage) Debloquer(); // on update le statut de blocage
 
         // tremblement de la fenêtre (on bouge seulement l'image, pas la popup)
-        if (Time.unscaledTime < finTremblement) fenetre.anchoredPosition = Random.insideUnitCircle * 4f;
+        // 0.04 = la taille du tremblement dans le monde. On divise par l'échelle du parent car elle change d'une popup a l'autre :
+        // 0.01 pour une popup normale, mais 1 pour les boss Paint et Wikipedia (sans ça leur fenêtre sautait a l'autre bout de l'écran)
+        if (Time.unscaledTime < finTremblement) fenetre.anchoredPosition = Random.insideUnitCircle * 0.04f / fenetre.parent.lossyScale.x;
         else fenetre.anchoredPosition = Vector2.zero;
     }
 
     // pour les click des souris autonomes et les contacts du logo DVD : comme un vrai joueur, ils ne font qu'UNE interaction a la fois
-    // (cocher une case, cliquer sur un bouton, rester appuyée...) au lieu de fermer la popup d'un coup
     // elle renvoie le temps pendant lequel la souris doit rester appuyée sur la popup (0 = un simple clic)
     public float Action()
     {
@@ -91,6 +91,14 @@ public class Popup : MonoBehaviour
         if (captcha != null)
         {
             captcha.ActionSouris();
+            return 0f;
+        }
+
+        // boss Wikipedia : un clic = un lien vers la bonne page
+        BossWiki wiki = GetComponentInChildren<BossWiki>();
+        if (wiki != null)
+        {
+            wiki.ActionSouris();
             return 0f;
         }
 
@@ -137,6 +145,9 @@ public class Popup : MonoBehaviour
         InteractionCasesBoss captcha = GetComponentInChildren<InteractionCasesBoss>();
         if (captcha != null) return captcha.ElementVise();
 
+        BossWiki wiki = GetComponentInChildren<BossWiki>();
+        if (wiki != null) return wiki.ElementVise();
+
         InterractionPaint paint = GetComponentInChildren<InterractionPaint>();
         if (paint != null) return TrouverBouton(paint, "CliquerFinish");
 
@@ -181,17 +192,20 @@ public class Popup : MonoBehaviour
         if (interactionsRestantes <= 0)
         {
             GameManager.instance.PopupFermee(xp); //on envoi l'xp pour la progression
+            Sons.Jouer("PopupFermee");
             Destroy(gameObject); // et on supprime la popup
         }
         else
         {
             MettreAJourTitre();
+            Sons.Jouer("Interaction");
         }
     }
 
     // mauvaise action (faux bouton, cases encore cochées ou dautres truc quon verra plus tard) -> la fenêtre tremble
     public void Trembler()
     {
+        Sons.Jouer("Erreur");
         finTremblement = Time.unscaledTime + 0.3f; // comme le clignotement et le reste on fonctionne en définissant le temps de fin de leffet pour mieux supporter les pauses et eviter la casse
     }
 
@@ -205,6 +219,7 @@ public class Popup : MonoBehaviour
     // appelé par Clippy -> Une popup "Static" ne bouge plus et bloque les autres comme un mur
     public void Bloquer(float duree)
     {
+        if (bloquee == false) Sons.Jouer("Blocage"); // BlueScreenGuy rappelle Bloquer en continu, on ne joue le son qu'au début
         bloquee = true;
         finBlocage = Time.time + duree;
         rb.bodyType = RigidbodyType2D.Static;

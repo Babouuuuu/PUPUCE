@@ -493,6 +493,7 @@ MonoBehaviour:
   titre: {fileID: 4701772240038929891}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -742,6 +743,7 @@ MonoBehaviour:
   titre: {fileID: 7193705209340177677}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -888,6 +890,7 @@ MonoBehaviour:
   titre: {fileID: 6734582635664188420}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -1678,6 +1681,7 @@ MonoBehaviour:
   titre: {fileID: 7553939740769333948}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -2030,6 +2034,7 @@ MonoBehaviour:
   titre: {fileID: 593377512836159179}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -2213,6 +2218,7 @@ GameObject:
   - component: {fileID: 1272880213346545104}
   - component: {fileID: 9203643318249382143}
   - component: {fileID: -1777376254136223650}
+  - component: {fileID: 2262712868727860320}
   m_Layer: 6
   m_Name: Boss_Bug_Phase2
   m_TagString: Untagged
@@ -2282,6 +2288,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossBugDestroy
   prefabBossNextPhase: {fileID: 4492741119747609607, guid: 9c9db8adf3ad2164590816b23527dcab, type: 3}
+--- !u!114 &2262712868727860320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7119567518661167088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
 --- !u!1 &7811620799884299384
 GameObject:
   m_ObjectHideFlags: 0
@@ -2487,6 +2505,7 @@ MonoBehaviour:
   titre: {fileID: 5906283004256176389}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0

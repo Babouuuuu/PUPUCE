@@ -385,6 +385,7 @@ GameObject:
   - component: {fileID: 7252158035294842999}
   - component: {fileID: 8661261487587711728}
   - component: {fileID: 4626159291827590884}
+  - component: {fileID: 1713262608000194034}
   m_Layer: 0
   m_Name: Boss_MiseAJourWindows
   m_TagString: Untagged
@@ -501,8 +502,23 @@ MonoBehaviour:
   titre: {fileID: 7908312127321678546}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
+  interactionSpeciale: 0
+  titreDeBase: 
+--- !u!114 &1713262608000194034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6113319788070093125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
 --- !u!1 &6914761805805614206
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2389499351083913169}
   - component: {fileID: 6104672572790543619}
+  - component: {fileID: 2840747029889780698}
   m_Layer: 6
   m_Name: Boss_Bug_Phase3
   m_TagString: Untagged
@@ -47,8 +48,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossBugPhase3
   prefabBossPopup: {fileID: 4424619799298392496, guid: 233b9c3805f55d945ba8f6ab62e5a241, type: 3}
   bossPopup: {fileID: 4049590389534835615}
-  "vitesseAjout\xE9e": 0.1
+  "vitesseAjout\xE9e": 0.25
   vitesseMax: 4
+--- !u!114 &2840747029889780698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4492741119747609607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
 --- !u!1001 &384038809250562607
 PrefabInstance:
   m_ObjectHideFlags: 0

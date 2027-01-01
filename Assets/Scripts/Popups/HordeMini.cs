@@ -16,6 +16,8 @@ public class HordeMini : MonoBehaviour
 
     [Header("La liste des miniPopups et leur position de spawn par rapport au joueur")]
     public MiniPopups[] miniPopups;
+    [Tooltip("Coché : toute la horde arrive en paquet d'un seul côté tiré au hasard (donner les positions pour le côté droit)")]
+    public bool coteAuHasard;
 
     void Awake()
     {
@@ -47,10 +49,15 @@ public class HordeMini : MonoBehaviour
 
     void FaireApparaitreMini(List<MiniPopups> liste)
     {
+        // un quart de tour au hasard : droite, haut, gauche ou bas
+        float angle = 0f;
+        if (coteAuHasard) angle = 90f * Random.Range(0, 4);
+
         foreach (MiniPopups spawn in liste)
         {
             Vector2 joueur = GameManager.instance.joueur.transform.position;
-            Vector2 positionMini = joueur + new Vector2(spawn.positionX, spawn.positionY);
+            Vector2 decalage = Quaternion.Euler(0f, 0f, angle) * new Vector2(spawn.positionX, spawn.positionY);
+            Vector2 positionMini = joueur + decalage;
             spawnerPopups.FaireApparaitre(spawn.prefab, positionMini);
         }
     }

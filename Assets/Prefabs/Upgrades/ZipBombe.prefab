@@ -137,6 +137,7 @@ MonoBehaviour:
   prefabExplosion: {fileID: 1474925762481036176, guid: 45fa427323c6f15469f4b7a2ae64062d, type: 3}
   dureeExplosion: 0.4
   estLanceur: 1
-  cooldown: 5
+  cooldown: 6
   distanceImpact: 0.3
-  rayonExplosion: 4
+  rayonExplosion: 3
+  prefabZone: {fileID: 5211101452842972085, guid: 04adf984b1ebd914d868ae9b064f286a, type: 3}

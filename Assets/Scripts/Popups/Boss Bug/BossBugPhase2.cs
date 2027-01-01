@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -42,7 +41,7 @@ public class BossBugPhase2 : MonoBehaviour
             return;
         } 
         GameObject newWiki = Instantiate(wiki, popup.fenetre.transform.position, Quaternion.identity, popup.fenetre.transform);
-        newWiki.GetComponent<InteractionCases>().popup = popup;
+        newWiki.GetComponent<BossWiki>().popup = popup;
         popup.titre.text = "( ◺˰◿ )";
         isWikiOn = true;
     }
@@ -105,7 +104,6 @@ public class BossBugPhase2 : MonoBehaviour
         } 
         GameObject newPaint = Instantiate(paint, popup.fenetre.transform.position, Quaternion.identity, popup.fenetre.transform);
         newPaint.GetComponent<InterractionPaint>().popup = popup;
-        newPaint.GetComponent<LayerOrderColor>().canvas = popup.GetComponentInChildren<Canvas>();
         popup.titre.text = "(ᗒ□ᗕ)";
         isPaintOn = true;
     }

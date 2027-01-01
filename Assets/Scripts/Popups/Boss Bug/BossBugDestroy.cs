@@ -6,6 +6,9 @@ public class BossBugDestroy : MonoBehaviour
 
     void OnDestroy()
     {
+        // la scène est en train de se fermer (retour au menu, rejouer...) -> on ne fait plus rien apparaître, il n'y a plus de caméra
+        if (gameObject.scene.isLoaded == false) return;
+
         if (prefabBossNextPhase != null)
         {
             SpawnerPopups.instance.FaireApparaitre(prefabBossNextPhase, PositionHorsEcran());

@@ -1,0 +1,241 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4081388791682143925
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1209486412612430340}
+  - component: {fileID: 7555776472850722107}
+  - component: {fileID: 3256432647053430613}
+  m_Layer: 0
+  m_Name: Sons
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1209486412612430340
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4081388791682143925}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7555776472850722107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4081388791682143925}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aca7b5176345e4c972d59089fa9ea7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Sons
+  source: {fileID: 3256432647053430613}
+  sons:
+  - nom: Clic
+    clip: {fileID: 8300000, guid: 73343a88f4f636a4ba777cc4b60a3562, type: 3}
+    volume: 0.7
+    delaiMinimum: 0
+    prochaineFois: 0
+  - nom: ClicSouris
+    clip: {fileID: 8300000, guid: 73dccbd6b0ec4d349bc151c8e01b5e27, type: 3}
+    volume: 0.4
+    delaiMinimum: 0.05
+    prochaineFois: 0
+  - nom: Interaction
+    clip: {fileID: 8300000, guid: ba85f9e11503c804c9c5345532335592, type: 3}
+    volume: 0.8
+    delaiMinimum: 0.04
+    prochaineFois: 0
+  - nom: PopupFermee
+    clip: {fileID: 8300000, guid: 1017eb62ea909434b86aae925b1e13c9, type: 3}
+    volume: 0.5
+    delaiMinimum: 0.05
+    prochaineFois: 0
+  - nom: Erreur
+    clip: {fileID: 8300000, guid: 0a5148c4cd1860542b7e412a384257e1, type: 3}
+    volume: 0.7
+    delaiMinimum: 0.25
+    prochaineFois: 0
+  - nom: ViePerdue
+    clip: {fileID: 8300000, guid: fbd13abccd36bd2478408139a50dd4f4, type: 3}
+    volume: 0.8
+    delaiMinimum: 0.2
+    prochaineFois: 0
+  - nom: GameOver
+    clip: {fileID: 8300000, guid: 5fce64ff287e8f2409d56d87ccdd01d8, type: 3}
+    volume: 0.8
+    delaiMinimum: 1
+    prochaineFois: 0
+  - nom: Victoire
+    clip: {fileID: 8300000, guid: 705d6c761dc6fb140a33ebcf5eb88290, type: 3}
+    volume: 0.8
+    delaiMinimum: 1
+    prochaineFois: 0
+  - nom: Glitch
+    clip: {fileID: 8300000, guid: 39e8b9ea79e35b546aa83cac537de87d, type: 3}
+    volume: 0.5
+    delaiMinimum: 1
+    prochaineFois: 0
+  - nom: Upgrade
+    clip: {fileID: 8300000, guid: 6438e39337076a54c9d298b8e9d6a960, type: 3}
+    volume: 0.7
+    delaiMinimum: 0.1
+    prochaineFois: 0
+  - nom: Installer
+    clip: {fileID: 8300000, guid: 9aa4abc8dba86294daba52ba99ad8524, type: 3}
+    volume: 0.6
+    delaiMinimum: 0.1
+    prochaineFois: 0
+  - nom: Malus
+    clip: {fileID: 8300000, guid: f73934edfc1f18047a1b4d7be43bce31, type: 3}
+    volume: 0.6
+    delaiMinimum: 0.1
+    prochaineFois: 0
+  - nom: Boss
+    clip: {fileID: 8300000, guid: be4b20d624d51264aacda3ae3b504ba4, type: 3}
+    volume: 0.7
+    delaiMinimum: 1
+    prochaineFois: 0
+  - nom: Reussite
+    clip: {fileID: 8300000, guid: afba31286127b56418919a9571a00595, type: 3}
+    volume: 0.7
+    delaiMinimum: 0.2
+    prochaineFois: 0
+  - nom: Explosion
+    clip: {fileID: 8300000, guid: d705aa75d86640947b90fc1b93db8cc7, type: 3}
+    volume: 0.7
+    delaiMinimum: 0.1
+    prochaineFois: 0
+  - nom: Teleportation
+    clip: {fileID: 8300000, guid: efd33abb0d279a74a8fe44fb930210c7, type: 3}
+    volume: 0.8
+    delaiMinimum: 0.1
+    prochaineFois: 0
+  - nom: Blocage
+    clip: {fileID: 8300000, guid: cf4bb77d9d90da34b9aa0cce038fd6a9, type: 3}
+    volume: 0.5
+    delaiMinimum: 0.15
+    prochaineFois: 0
+  - nom: Rebond
+    clip: {fileID: 8300000, guid: ec0e07cd9a2aaba4ea447517fc3ed529, type: 3}
+    volume: 0.45
+    delaiMinimum: 0.1
+    prochaineFois: 0
+  - nom: Rafale
+    clip: {fileID: 8300000, guid: 63b4c82afa8f85b40bbf2564647f0318, type: 3}
+    volume: 0.8
+    delaiMinimum: 0.2
+    prochaineFois: 0
+--- !u!82 &3256432647053430613
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4081388791682143925}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 24300002, guid: f3b13bf9133be4441b98961a4571e194, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

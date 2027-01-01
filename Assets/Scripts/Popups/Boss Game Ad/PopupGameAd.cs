@@ -19,7 +19,7 @@ public class PopupGameAd : MonoBehaviour
 
         if (popup.interactionSpeciale == true)
         {
-            if (popup.interactionsRestantes == interactionsDupliquer)
+            if (popup.interactionsRestantes <= interactionsDupliquer)
             {
                 Dupliquer(transform.position);
                 Debug.Log("Dupliquer");

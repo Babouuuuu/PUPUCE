@@ -1,23 +1,7 @@
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class InterractionPaint : MonoBehaviour
 {
-    [HideInInspector] 
-    public bool isRedColorIn = false;
-    [HideInInspector]
-    public bool isYellowColorIn = false;
-    [HideInInspector]
-    public bool isGreenColorIn = false;
-    [HideInInspector]
-    public bool isCyanColorIn = false;
-    [HideInInspector]
-    public bool isBlueColorIn = false;
-    [HideInInspector]
-    public bool isMagentaColorIn = false;
-
     public LineGenerator lineGenerator;
 
     public Popup popup;
@@ -26,22 +10,17 @@ public class InterractionPaint : MonoBehaviour
 
     public int mpieceChance = 20;
 
-    
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // branchée sur le OnClick du bouton "Finish"
     public void CliquerFinish()
     {
-        if(isRedColorIn && isYellowColorIn && isGreenColorIn && isCyanColorIn && isBlueColorIn && isMagentaColorIn)
+        if (lineGenerator.ToutesLesCouleursUtilisees())
         {
             if (artPaintPrefab != null)
             {
+                MasterpieceArt.chefDoeuvre = lineGenerator.feuille.sprite; // le dessin du joueur sera mis en vente
+
                 var spawner = SpawnerPopups.instance;
                 int newArray = spawner.popups.Length;
-
-                lineGenerator.image.transform.SetParent(null);
-                lineGenerator.image.transform.position = new Vector2(100, 100);
-                Renderer[] listeLignes = lineGenerator.image.GetComponentsInChildren<Renderer>();
-                foreach (Renderer renderer in listeLignes) renderer.sortingLayerName = "SpecialPop";
                 System.Array.Resize(ref spawner.popups, newArray + 1);
                 spawner.popups[newArray] = new SpawnerPopups.TypeDePopup{ prefab = artPaintPrefab, apparaitApres = 0f, chanceApparaitre = mpieceChance };
             }

@@ -2,18 +2,17 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UnityEngine.Audio;
 using TMPro;
 public class MainMenuManager : MonoBehaviour
  
 {
-    /// Fait le son quand le bouton est cliquer, requiers le menu manager dans audioSource et le son jouer dans SonClick
+    // fait le son quand le bouton est cliquer
     public AudioSource audioSource;
     public void ClickSound(AudioClip Son)
     {
         audioSource.PlayOneShot(Son);
     }
-    /// Permet de changer de scéne
+    // Permet de changer de scéne
     public void LancerPartie()
     {
         Invoke("ChargerPartie", 0.5f);
@@ -23,24 +22,30 @@ public class MainMenuManager : MonoBehaviour
     {
         SceneManager.LoadSceneAsync("Jeu");
     }
-    /// Permet d'etteindre l'app
+    // Permet d'éteindre l'app
     public void Quitter()
     {
         Debug.Log("Le jeux devrais s'etteindre la mtn tout desuite");
         Application.Quit();
     }
 
-    [SerializeField] private AudioMixer mixeuraudio;
     [SerializeField] private Slider slidermusic;
+    [SerializeField] private Toggle casemusique;
     
-    /// Slider Son
+    // pour le slider son
     public void Setvolumeson()
     {
-        float Volume = slidermusic.value;
-        mixeuraudio.SetFloat("Volumemain", Mathf.Log10(Volume) * 20);
+        PlayerPrefs.SetFloat("Volume", slidermusic.value);
+        Musique.AppliquerOptions();
     }
 
-    /// Slider interaction text
+    /// pour la case musique
+    public void Setmusique(bool cochee)
+    {
+        PlayerPrefs.SetInt("Musique", cochee ? 1 : 0);
+        Musique.AppliquerOptions();
+    }
+
     public TMP_Text SliderText;
 
     public void UpdateSliderText(float value)
@@ -53,12 +58,9 @@ public class MainMenuManager : MonoBehaviour
 
     public void Start()
     {
+        // on remet la barre et la case comme le joueur les avait laisser
+        slidermusic.value = PlayerPrefs.GetFloat("Volume", 1f);
+        casemusique.isOn = PlayerPrefs.GetInt("Musique", 1) == 1;
         UpdateSliderText(slidermusic.value);
-    }
-
-    void Update()
-    {
-        // pas de GameManager dans le menu : c'est donc ici qu'on donne le temps réel au shader d'écran pour que le CRT reste animé
-        Shader.SetGlobalFloat("_TempsEcran", Time.unscaledTime);
     }
 }

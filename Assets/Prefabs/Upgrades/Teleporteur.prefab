@@ -120,7 +120,7 @@ MonoBehaviour:
   delaiTeleportation: 7
   zoneExclusion: 5
   margeEcran: 1
-  delaiApparition: 5
+  delaiApparition: 3
   blueClic: {fileID: 183659068651158310}
   buttonTeleport: {fileID: 5985497945161416770}
 --- !u!1 &5985497945161416770

@@ -1,5 +1,7 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -14,7 +16,7 @@ public class GameManager : MonoBehaviour
     // en gros public -> access ouvert, static -> ne dépend pas de la classe (singleton donc unique), GameManager -> on donne la ref de la classe, instance -> le nom de la variable
 
     [Header("Monde")] [Tooltip("Largeur et hauteur du monde (en unités). La caméra en voit environ 19 x 11.")]
-    public Vector2 tailleDuMonde = new Vector2(50f, 30f);
+    public Vector2 tailleDuMonde = new Vector2(35f, 21f);
 
     [Header("Vies")] public int viesMax = 4;
 
@@ -25,12 +27,33 @@ public class GameManager : MonoBehaviour
     [Tooltip("Paliers d'upgrade : 0 = barre vide, 1 = barre pleine. Dans l'ordre croissant !")]
     public float[] paliers = { 0.05f, 0.15f, 0.30f, 0.45f, 0.60f, 0.75f, 0.9f }; // Par defaut
 
+    // un niveau = un SpawnerPopups (ses popups, ses boss, son rythme) et l'XP a gagner pour le finir
+    [System.Serializable]
+    public class Niveau
+    {
+        public string nom;
+        [Tooltip("L'objet de la scène avec les popups et les boss de ce niveau. A laisser désactivé : le GameManager active seulement celui du niveau joué")]
+        public SpawnerPopups spawner;
+        [Tooltip("Remplace 'Xp Pour Finir'")]
+        public int xpPourFinir = 300;
+        [Tooltip("La couleur du fond d'écran : blanc = l'image normale, plus c'est foncé plus le fond est sombre")]
+        [ColorUsage(false)] public Color couleurDuFond = Color.white; // false -> pas de transparence a régler ici
+    }
+
+    [Header("Niveaux")]
+    [Tooltip("Vide = pas de niveaux, on utilise le SpawnerPopups de la scène (Scene Test)")]
+    public Niveau[] niveaux = new Niveau[0];
+    [Tooltip("Le niveau joué quand on lance la scène directement dans Unity (1, 2, 3...). Quand on passe par le menu, c'est lui qui choisit")]
+    public int numeroNiveau = 1;
+    public static int niveauChoisi = 0; // rempli par le menu, 0 = on n'est pas passé par le menu
+
     [Header("Objets de la scène")] public Joueur joueur;
     public EcranUpgrade ecranUpgrade;
     public GameObject ecranGameOver;
     public Text texteGameOver;
     public GameObject ecranVictoire;
     public Image cursor;
+    public SpriteRenderer fondEcran;
     public float tempInvincibilité = 3f;
     
     public bool isInvincible = false;
@@ -40,6 +63,7 @@ public class GameManager : MonoBehaviour
     [HideInInspector] public int xp;
     [HideInInspector] public float tempsEcoule;
     [HideInInspector] public int popupsFermees;
+    [HideInInspector] public int clics; // les clics gauches du joueur (pas ceux des upgrades), affichés a la fin du niveau
     [HideInInspector] public bool partieFinie;
     [HideInInspector] public Image dossier;
     [HideInInspector]
@@ -63,7 +87,16 @@ public class GameManager : MonoBehaviour
     public float rayonOnde = 8f;
     public float dureeOnde = 0.25f;
     public float distanceRecul = 5f;
+    [Tooltip("Un boss ne disparaît pas quand il nous touche -> il recule plus loin que les autres, sinon il revient tout de suite")]
+    public float distanceReculBoss = 10f;
     public float dureeRecul = 0.3f;
+
+    // appelé tout seul par Unity a chaque lancement du jeu (ou du mode Play) -> on oublie le niveau choisi la fois d'avant
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void OublierNiveauChoisi()
+    {
+        niveauChoisi = 0;
+    }
 
     void Awake()
     {
@@ -71,12 +104,33 @@ public class GameManager : MonoBehaviour
         vies = viesMax;
         Time.timeScale = 1f; // au cas où on relance la partie depuis un écran en pause
         dossier = joueur.imageJoueur;
+        if (niveaux.Length > 0) PreparerNiveau();
+    }
+
+    // allume les popups et les boss du niveau joué, et éteint ceux des autres niveaux
+    void PreparerNiveau()
+    {
+        if (niveauChoisi > 0) numeroNiveau = niveauChoisi;
+        numeroNiveau = Mathf.Clamp(numeroNiveau, 1, niveaux.Length);
+
+        for (int i = 0; i < niveaux.Length; i++)
+        {
+            niveaux[i].spawner.gameObject.SetActive(i == numeroNiveau - 1); // le niveau 1 est la case 0 de la liste
+        }
+        xpPourFinir = niveaux[numeroNiveau - 1].xpPourFinir;
+
+        // on garde la transparence déjà réglée sur le fond d'écran (a = alpha), on change seulement sa couleur
+        Color couleur = niveaux[numeroNiveau - 1].couleurDuFond;
+        couleur.a = fondEcran.color.a;
+        fondEcran.color = couleur;
     }
 
     void Update()
     {
         // Time.deltaTime vaut 0 quand le jeu est en pause (Time.timeScale = 0) -> le chrono s'arrête tout seul
         tempsEcoule += Time.deltaTime;
+
+        if (!partieFinie && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) clics++;
 
         // on donne au shader d'écran le temps réel : le CRT reste vivant même quand le jeu est en pause
         Shader.SetGlobalFloat("_TempsEcran", Time.unscaledTime);
@@ -86,12 +140,22 @@ public class GameManager : MonoBehaviour
         // refresh la couleur du dossier
         bool clignote = Time.time < finClignotement && (int)(Time.time * 10) % 2 == 0; // (int) sert a sassurer que la valeur du calcul va sortir en entier
         dossier.color = clignote ? Color.red : Color.white; // pour select la couleur entre rouge et blanc celon ci il clignote
+
+        // fin du niveau : la barre est pleine ET tous les boss sont battus (timeScale = 0 -> on attend que l'écran d'upgrade soit fermé)
+        if (!partieFinie && Time.timeScale > 0f && Progression() >= 1f && SpawnerPopups.instance.TousLesBossBattus()) Victoire();
     }
 
     // en quittant la scène ou le mode Play, le lag ne doit pas rester à l'écran
     void OnDestroy()
     {
         Shader.SetGlobalFloat("_LagHorizontal", 0f);
+    }
+
+    // la vitesse d'une popup, plus rapide si on a pris le malus Vitesse
+    public float AvecMalusVitesse(float vitesse)
+    {
+        if (vitesseActif) return vitesse * vitesseMultiplier;
+        return vitesse;
     }
 
     // remplissage de la barre entre 0 et 1
@@ -115,8 +179,7 @@ public class GameManager : MonoBehaviour
             upgradesEnAttente++;
         }
 
-        if (Progression() >= 1f) Victoire();
-        else OuvrirUpgradeSiBesoin();
+        OuvrirUpgradeSiBesoin(); // la victoire se vérifie dans Update, parce qu'il faut aussi avoir battu les boss
     }
 
     void OuvrirUpgradeSiBesoin()
@@ -148,6 +211,7 @@ public class GameManager : MonoBehaviour
             GameOver();
             return;
         }
+        Sons.Jouer("ViePerdue");
         StartCoroutine(OndeDeChoc());
         StartCoroutine(BecomeTemporarilyInvincible());
     }
@@ -160,8 +224,9 @@ public class GameManager : MonoBehaviour
     {
         partieFinie = true;
         Time.timeScale = 0f;
-        texteGameOver.text = "*  Temps de survie : " + TempsFormate() + "\n*  Popups fermées : " + popupsFermees;
+        texteGameOver.text = "*  Temps de survie : " + TempsFormate() + "\n*  Popups fermées : " + popupsFermees + "\n*  Clics : " + clics;
         ecranGameOver.SetActive(true);
+        Sons.Jouer("GameOver");
     }
 
     // gg mon bg de gd
@@ -170,12 +235,56 @@ public class GameManager : MonoBehaviour
         partieFinie = true;
         Time.timeScale = 0f;
         ecranVictoire.SetActive(true);
+
+        // on débloque le niveau suivant : sa popup apparaîtra dans le menu (voir PopupMenu)
+        if (numeroNiveau >= PlayerPrefs.GetInt("NiveauDebloque", 1))
+        {
+            PlayerPrefs.SetInt("NiveauDebloque", numeroNiveau + 1);
+            PlayerPrefs.Save();
+        }
+    }
+
+    // Une position au hasard autour du joueur, pour les upgrades qui apparaissent toutes seules (tornade, téléporteur...)
+    // elle est toujours à l'écran ET dans le monde, là où le joueur peut aller
+    // zoneExclusion : jamais dans ce carré autour du joueur (moitié du côté) / marge : la distance à garder avec les bords
+    public Vector2 PositionAutourDuJoueur(float zoneExclusion, float marge)
+    {
+        Camera cam = Camera.main;
+        Vector2 centre = joueur.transform.position; // la caméra suit le joueur avec un peu de retard, mais elle finit toujours centrée sur lui
+        float limiteX = cam.orthographicSize * cam.aspect - marge;
+        float limiteY = cam.orthographicSize - marge;
+
+        // les bords de l'écran, ou ceux du monde quand l'écran dépasse (le monde est centré en 0,0)
+        float gauche = Mathf.Max(centre.x - limiteX, -tailleDuMonde.x / 2f + marge);
+        float droite = Mathf.Min(centre.x + limiteX, tailleDuMonde.x / 2f - marge);
+        float bas = Mathf.Max(centre.y - limiteY, -tailleDuMonde.y / 2f + marge);
+        float haut = Mathf.Min(centre.y + limiteY, tailleDuMonde.y / 2f - marge);
+
+        // si le carré est plus haut que l'écran, on garde quand même une petite bande en haut et en bas
+        float exclusionY = Mathf.Min(zoneExclusion, limiteY - 0.1f);
+
+        // un point au hasard de chaque côté du joueur, seulement s'il y a la place (contre un mur il n'y en a pas)
+        List<Vector2> positions = new List<Vector2>();
+        if (haut > centre.y + exclusionY) positions.Add(new Vector2(Random.Range(gauche, droite), Random.Range(centre.y + exclusionY, haut)));
+        if (bas < centre.y - exclusionY) positions.Add(new Vector2(Random.Range(gauche, droite), Random.Range(bas, centre.y - exclusionY)));
+        if (gauche < centre.x - zoneExclusion) positions.Add(new Vector2(Random.Range(gauche, centre.x - zoneExclusion), Random.Range(bas, haut)));
+        if (droite > centre.x + zoneExclusion) positions.Add(new Vector2(Random.Range(centre.x + zoneExclusion, droite), Random.Range(bas, haut)));
+
+        if (positions.Count == 0) return centre; // aucune place nulle part (monde minuscule) -> sur le joueur
+        return positions[Random.Range(0, positions.Count)];
     }
 
     // branché sur les boutons "Redémarrer" et "Rejouer" : recharge la scène
     public void Rejouer()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    // branché sur le bouton "Menu" de l'écran de victoire : le niveau suivant vient d'y apparaître
+    public void RetourMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
     }
 
     // Le temps écoulé au format hh:mm
@@ -205,6 +314,12 @@ public class GameManager : MonoBehaviour
     {
         
     }
+    // l'onde de choc sans perdre de vie, pour les upgrades (voir Teleporteur)
+    public void LancerOndeDeChoc()
+    {
+        StartCoroutine(OndeDeChoc());
+    }
+
     IEnumerator OndeDeChoc()
     {
         Vector3 centre = joueur.transform.position;
@@ -245,12 +360,15 @@ public class GameManager : MonoBehaviour
 
     IEnumerator Repousser(Transform cible, Vector2 direction)
     {
+        float distance = distanceRecul;
+        if (cible.GetComponentInParent<Boss>() != null) distance = distanceReculBoss;
+
         float t = 0f, avant = 0f;
         while (t < 1f && cible != null)
         {
             t = Mathf.Min(1f, t + Time.deltaTime / dureeRecul);
             float apres = 1f - (1f - t) * (1f - t); // rapide puis freine
-            cible.position += (Vector3)(direction * distanceRecul * (apres - avant));
+            cible.position += (Vector3)(direction * distance * (apres - avant));
             avant = apres;
             yield return null;
         }

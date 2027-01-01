@@ -17,15 +17,22 @@ public class HUD : MonoBehaviour
     public Sprite repereAVenir;
     public Sprite repereBossAtteint;
     public Sprite repereBossAVenir;
+    [Tooltip("Remplace l'image de la barre quand elle est pleine mais qu'il reste un boss a battre")]
+    public Sprite remplissageBoss;
 
     [Header("Horloge")]
     public Text texteHorloge;
 
     Image[] reperes;
     Image[] reperesBoss;
+    Image imageRemplissage;
+    Sprite remplissageNormal;
 
     void Start()
     {
+        imageRemplissage = remplissage.GetComponent<Image>();
+        remplissageNormal = imageRemplissage.sprite;
+
         // on place un repère sur la barre pour chaque palier d'upgrade du GameManager
         float[] paliers = GameManager.instance.paliers;
         reperes = new Image[paliers.Length];
@@ -65,6 +72,10 @@ public class HUD : MonoBehaviour
         float progression = jeu.Progression();
         remplissage.gameObject.SetActive(progression > 0f);
         remplissage.anchorMax = new Vector2(progression, 1f);
+
+        // barre pleine mais le niveau continue -> il reste un boss a battre, la barre clignote en rouge
+        bool attendLeBoss = progression >= 1f && jeu.partieFinie == false && (int)(Time.time * 3f) % 2 == 0;
+        if (remplissageBoss != null) imageRemplissage.sprite = attendLeBoss ? remplissageBoss : remplissageNormal;
 
         // les repères deviennent verts une fois le palier atteint
         for (int i = 0; i < reperes.Length; i++)

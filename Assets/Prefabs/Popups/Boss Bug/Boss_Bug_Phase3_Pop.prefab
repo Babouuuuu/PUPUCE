@@ -195,6 +195,7 @@ GameObject:
   - component: {fileID: 6644160181621411695}
   - component: {fileID: 2849959200481626592}
   - component: {fileID: 6728460379716228623}
+  - component: {fileID: 1459473074395848196}
   m_Layer: 6
   m_Name: Boss_Bug_Phase3_Pop
   m_TagString: Untagged
@@ -311,6 +312,7 @@ MonoBehaviour:
   titre: {fileID: 3384162441231416796}
   cibleeParUneSouris: 0
   cibleeParClippy: 0
+  cibleeParZipBombe: 0
   bloquee: 0
   interactionsRestantes: 0
   interactionSpeciale: 0
@@ -339,6 +341,18 @@ MonoBehaviour:
   vitesse1: 1.5
   vitesse2: 2
   bossBugPhase3: {fileID: 0}
+--- !u!114 &1459473074395848196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4424619799298392496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
 --- !u!1 &4935256547538013188
 GameObject:
   m_ObjectHideFlags: 0

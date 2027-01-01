@@ -44,7 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1afb4e43009625041a80a2a807187e32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MalusImmobile
-  tempsImmobile: 5
-  "tempsImmoAjout\xE9": 5
-  "d\xE9lai": 8
-  malusImmobile: {fileID: 0}
+  tempsImmobile: 3
+  "tempsImmoAjout\xE9": 3
+  "d\xE9lai": 9
