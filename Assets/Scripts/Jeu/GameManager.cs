@@ -65,6 +65,7 @@ public class GameManager : MonoBehaviour
     [HideInInspector] public int popupsFermees;
     [HideInInspector] public int clics; // les clics gauches du joueur (pas ceux des upgrades), affichés a la fin du niveau
     [HideInInspector] public bool partieFinie;
+    [HideInInspector] public bool malusAccepte; // true dès qu'on accepte un malus dans cette partie (pour un achievement)
     [HideInInspector] public Image dossier;
     [HideInInspector]
     public int
@@ -242,6 +243,8 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetInt("NiveauDebloque", numeroNiveau + 1);
             PlayerPrefs.Save();
         }
+
+        if (malusAccepte == false) Achievementmanager.Reussir("SansMalus");
     }
 
     // Une position au hasard autour du joueur, pour les upgrades qui apparaissent toutes seules (tornade, téléporteur...)

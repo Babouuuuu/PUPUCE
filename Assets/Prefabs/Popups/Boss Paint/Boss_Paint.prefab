@@ -198,6 +198,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
+  nom: Paint
 --- !u!1 &246413661259048151
 GameObject:
   m_ObjectHideFlags: 0

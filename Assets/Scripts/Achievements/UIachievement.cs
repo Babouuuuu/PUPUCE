@@ -4,6 +4,7 @@ public class UIachievement : MonoBehaviour
 {
     public string achievementName;   // Doit match le titre
     public Image icon;               // l'objet qui display l'image
+    [Tooltip("Vide = on prend l'image débloquée, assombrie automatiquement")]
     public Sprite lockedSprite;
     public Sprite unlockedSprite;
 
@@ -27,6 +28,10 @@ public class UIachievement : MonoBehaviour
     public void Refresh(bool unlocked)
     {
         if (icon == null) return;
-        icon.sprite = unlocked ? unlockedSprite : lockedSprite;
+
+        // pas d'image "locked" -> on prend la même image, mais assombrie
+        bool assombrir = !unlocked && lockedSprite == null;
+        icon.sprite = unlocked || assombrir ? unlockedSprite : lockedSprite;
+        icon.color = assombrir ? new Color(0.25f, 0.25f, 0.25f) : Color.white;
     }
 }

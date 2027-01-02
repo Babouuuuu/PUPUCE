@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // la musique 
 // POUR CHANGER UNE MUSIQUE: la glisser dans le prefab Assets/Prefabs/Musique.prefab !!!!
@@ -8,6 +9,8 @@ public class Musique : MonoBehaviour
 
     public AudioSource source;
     public AudioClip musiqueDeFond;
+    [Tooltip("La musique du menu principal. Vide = la même que pendant la partie")]
+    public AudioClip musiqueDuMenu;
     public AudioClip musiqueDesCredits;
     [Range(0f, 1f)] public float volume = 0.25f;
     [Tooltip("Plus fort que l'autre, car le fichier de la musique des crédits est enregistré beaucoup moins fort")]
@@ -27,6 +30,24 @@ public class Musique : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(gameObject);
         LancerMusiqueDeFond();
+        SceneManager.sceneLoaded += SceneChargee;
+    }
+
+    void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= SceneChargee;
+    }
+
+    // appelée par Unity a chaque changement de scène -> on change de musique seulement si ce n'est pas déjà la bonne
+    void SceneChargee(Scene scene, LoadSceneMode mode)
+    {
+        if (source.clip != MusiqueDeLaScene()) LancerMusiqueDeFond();
+    }
+
+    AudioClip MusiqueDeLaScene()
+    {
+        if (musiqueDuMenu != null && SceneManager.GetActiveScene().name == "MainMenu") return musiqueDuMenu;
+        return musiqueDeFond;
     }
 
     void Start()
@@ -63,7 +84,7 @@ public class Musique : MonoBehaviour
 
     public static void LancerMusiqueDeFond()
     {
-        if (instance != null) instance.Lancer(instance.musiqueDeFond, true);
+        if (instance != null) instance.Lancer(instance.MusiqueDeLaScene(), true);
     }
 
     public static void LancerCredits()

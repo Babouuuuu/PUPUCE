@@ -13,6 +13,8 @@ public class Sons : MonoBehaviour
         public string nom;
         public AudioClip clip;
         [Range(0f, 1f)] public float volume = 1f;
+        [Tooltip("Le son est joué un peu plus grave ou plus aigu au hasard, pour moins fatiguer l'oreille. 0 = toujours pareil, 0.04 = entre -4% et +4%")]
+        [Range(0f, 0.3f)] public float variationPitch = 0f;
         [Tooltip("Secondes avant de pouvoir le rejouer, sinon 10 popups fermées en même temps font 10 fois plus de bruit")]
         public float delaiMinimum = 0.05f;
         [HideInInspector] public float prochaineFois;
@@ -20,10 +22,15 @@ public class Sons : MonoBehaviour
 
     public AudioSource source;
     public Son[] sons;
+    AudioSource sourceVariee; // seulement pour les sons avec une variation : changer le pitch d'une source change aussi les sons qu'elle est déjà en train de jouer
 
     void Awake()
     {
         instance = this;
+
+        sourceVariee = gameObject.AddComponent<AudioSource>();
+        sourceVariee.playOnAwake = false;
+        sourceVariee.outputAudioMixerGroup = source.outputAudioMixerGroup; // même mixeur -> le volume des options marche aussi
     }
 
     void Update()
@@ -43,7 +50,12 @@ public class Sons : MonoBehaviour
             // unscaledTime : les sons marchent aussi quand le jeu est en pause
             if (Time.unscaledTime < son.prochaineFois) return;
             son.prochaineFois = Time.unscaledTime + son.delaiMinimum;
-            instance.source.PlayOneShot(son.clip, son.volume);
+            if (son.variationPitch > 0f)
+            {
+                instance.sourceVariee.pitch = Random.Range(1f - son.variationPitch, 1f + son.variationPitch);
+                instance.sourceVariee.PlayOneShot(son.clip, son.volume);
+            }
+            else instance.source.PlayOneShot(son.clip, son.volume);
             return;
         }
         Debug.LogWarning("Son introuvable : " + nom);

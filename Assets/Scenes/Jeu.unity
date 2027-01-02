@@ -1864,7 +1864,7 @@ MonoBehaviour:
     chanceApparaitre: 100
   - prefab: {fileID: 4575414681529390902, guid: 0ff33fd9bcd22024c95a00a621cb42de, type: 3}
     apparaitApres: 20
-    chanceApparaitre: 100
+    chanceApparaitre: 75
   - prefab: {fileID: 6552538264566854761, guid: c0a57a3fefa2c554ca7b8f4f3e33712a, type: 3}
     apparaitApres: 35
     chanceApparaitre: 100

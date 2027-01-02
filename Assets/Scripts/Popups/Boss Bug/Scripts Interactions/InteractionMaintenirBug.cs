@@ -25,7 +25,7 @@ public class InteractionMaintenirBug : MonoBehaviour, IPointerDownHandler, IPoin
 
     void Update()
     {
-        if (appuye) tempsAppuye += Time.deltaTime;
+        if (appuye) tempsAppuye += Time.deltaTime * FlecheRedo.VitesseMaintien(); // chaque flèche redo accélère le maintien du joueur
         else tempsAppuye = 0f; // si on lache on recommence de 0
 
         jauge.fillAmount = tempsAppuye / duree;

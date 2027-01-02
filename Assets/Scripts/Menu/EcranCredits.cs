@@ -28,6 +28,7 @@ public class EcranCredits : MonoBehaviour
     public float depart = 0f;
 
     float hauteur; // de combien de pixels le texte est monté
+    bool fini; // true quand les crédits ont défilé jusqu'au bout
 
     void Awake()
     {
@@ -48,12 +49,19 @@ public class EcranCredits : MonoBehaviour
     void OnEnable()
     {
         hauteur = depart;
+        fini = false;
     }
 
     void Update()
     {
         float distance = zone.rect.height + texte.rect.height;
-        if (hauteur > distance) return;
+        if (hauteur > distance)
+        {
+            // tout le texte est passé -> achievement (une seule fois par ouverture)
+            if (fini == false) Achievementmanager.Reussir("Credits");
+            fini = true;
+            return;
+        }
 
         float vitesse = (distance - depart) / Musique.instance.musiqueDesCredits.length; // px/s
         hauteur += vitesse * Time.unscaledDeltaTime;

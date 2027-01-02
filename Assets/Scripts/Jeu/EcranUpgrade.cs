@@ -82,6 +82,8 @@ public class EcranUpgrade : MonoBehaviour
     {
         if (ClicTropRapide()) return;
         Installer(upgradesTirees[numeroCarte]);
+        // achievement : une upgrade au niveau maximum (les quantités repartent de 0 a chaque partie)
+        if (upgradesTirees[numeroCarte].quantite >= upgradesTirees[numeroCarte].quantiteMax) Achievementmanager.Reussir("UpgradeMax");
         Sons.Jouer("Installer");
         gameObject.SetActive(false);
         GameManager.instance.UpgradeChoisie();
@@ -93,6 +95,7 @@ public class EcranUpgrade : MonoBehaviour
     {
         if (ClicTropRapide()) return;
         Installer(malusTires[numeroCarte]);
+        GameManager.instance.malusAccepte = true; // pour l'achievement "sans debuff"
         Sons.Jouer("Malus");
         GameManager.instance.upgradesEnAttente++;
         prochainEcranSansMalus = true; // l'écran de l'upgrade en plus ne proposera pas de malus

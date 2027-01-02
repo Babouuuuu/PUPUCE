@@ -50,11 +50,13 @@ MonoBehaviour:
   - nom: Clic
     clip: {fileID: 8300000, guid: 73343a88f4f636a4ba777cc4b60a3562, type: 3}
     volume: 0.7
+    variationPitch: 0.04
     delaiMinimum: 0
     prochaineFois: 0
   - nom: ClicSouris
     clip: {fileID: 8300000, guid: 73dccbd6b0ec4d349bc151c8e01b5e27, type: 3}
     volume: 0.4
+    variationPitch: 0.04
     delaiMinimum: 0.05
     prochaineFois: 0
   - nom: Interaction

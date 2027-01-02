@@ -49,6 +49,8 @@ public class SpawnerPopups : MonoBehaviour
     public int endroitsAEssayer = 5;
     [Tooltip("Les popups comptées autour d'un endroit sont celles plus proches que ça")]
     public float rayonDeComptage = 7f;
+    [Tooltip("La distance entre le bord de l'écran et le milieu de la popup qui apparaît. 1.5 = une popup normale est entièrement cachée, 0 = on en voit la moitié")]
+    public float margeHorsEcran = 1.5f;
 
     [Header("Boss")]
     [Tooltip("La liste des boss avec le moment de progression a laquel ils spawn. Le dernier à 1 = il arrive quand la barre est pleine, c'est le boss de fin")]
@@ -175,12 +177,14 @@ public class SpawnerPopups : MonoBehaviour
         Vector2 centre = cam.transform.position;
         float demiHauteur = cam.orthographicSize;
         float demiLargeur = cam.orthographicSize * cam.aspect;
+        float hautOuBas = demiHauteur + margeHorsEcran; // un peu plus loin que le bord, pour ne pas voir la popup apparaître
+        float gaucheOuDroite = demiLargeur + margeHorsEcran;
 
         // On choisit un côté au hasard
         int cote = Random.Range(0, 4);
-        if (cote == 0) return centre + new Vector2(Random.Range(-demiLargeur, demiLargeur), demiHauteur); // haut
-        if (cote == 1) return centre + new Vector2(Random.Range(-demiLargeur, demiLargeur), -demiHauteur); // bas
-        if (cote == 2) return centre + new Vector2(-demiLargeur, Random.Range(-demiHauteur, demiHauteur)); // gauche
-        return centre + new Vector2(demiLargeur, Random.Range(-demiHauteur, demiHauteur)); // droite
+        if (cote == 0) return centre + new Vector2(Random.Range(-demiLargeur, demiLargeur), hautOuBas); // haut
+        if (cote == 1) return centre + new Vector2(Random.Range(-demiLargeur, demiLargeur), -hautOuBas); // bas
+        if (cote == 2) return centre + new Vector2(-gaucheOuDroite, Random.Range(-demiHauteur, demiHauteur)); // gauche
+        return centre + new Vector2(gaucheOuDroite, Random.Range(-demiHauteur, demiHauteur)); // droite
     }
 }

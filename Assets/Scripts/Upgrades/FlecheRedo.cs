@@ -13,6 +13,9 @@ public class FlecheRedo : MonoBehaviour
     [Tooltip("La place de la 1ère flèche, de la 2ème, de la 3ème et de la 4ème, en pixels depuis le milieu du curseur (il y a 10 pixels entre les deux dessins)")]
     public Vector2[] places;
 
+    [Tooltip("Ce que chaque flèche ajoute à la vitesse des boutons à maintenir (0.5 = +50% par flèche)")]
+    public float bonusMaintien = 0.5f;
+
     Image image;
     Button boutonAppuye; // le bouton sur lequel la flèche est en train d'appuyer
     bool bloquee;
@@ -20,6 +23,17 @@ public class FlecheRedo : MonoBehaviour
 
     void OnEnable() { list.Add(this); }
     void OnDisable() { list.Remove(this); }
+
+    // la vitesse des boutons à maintenir : 1 = normale, et chaque flèche ajoute son bonus (celles bloquées par le Malware ne comptent pas)
+    public static float VitesseMaintien()
+    {
+        float vitesse = 1f;
+        foreach (FlecheRedo fleche in list)
+        {
+            if (!fleche.bloquee) vitesse += fleche.bonusMaintien;
+        }
+        return vitesse;
+    }
 
     void Start()
     {

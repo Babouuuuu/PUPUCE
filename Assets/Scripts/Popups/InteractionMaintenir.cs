@@ -32,7 +32,8 @@ public class InteractionMaintenir : MonoBehaviour, IPointerDownHandler, IPointer
 
     void Update()
     {
-        if (appuye || appuyeParUneSouris) tempsAppuye += Time.deltaTime;
+        if (appuye) tempsAppuye += Time.deltaTime * FlecheRedo.VitesseMaintien(); // chaque flèche redo accélère le maintien du joueur
+        else if (appuyeParUneSouris) tempsAppuye += Time.deltaTime; // pas de bonus pour les souris autonomes
         else tempsAppuye = 0f; // si on lache on recommence de 0
 
         jauge.fillAmount = tempsAppuye / duree;

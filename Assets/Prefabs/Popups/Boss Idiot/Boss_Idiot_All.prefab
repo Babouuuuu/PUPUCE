@@ -620,6 +620,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
+  nom: Idiot
 --- !u!1 &575786626508630829
 GameObject:
   m_ObjectHideFlags: 0
@@ -874,6 +875,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
+  nom: Idiot
 --- !u!1 &796361513777528427
 GameObject:
   m_ObjectHideFlags: 0
@@ -1442,6 +1444,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
+  nom: Idiot
 --- !u!1 &1626413533894310789
 GameObject:
   m_ObjectHideFlags: 0
@@ -2195,6 +2198,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
+  nom: Idiot
 --- !u!1 &2796139324949210503
 GameObject:
   m_ObjectHideFlags: 0
@@ -2776,6 +2780,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
+  nom: Idiot
 --- !u!1 &2915584364983137733
 GameObject:
   m_ObjectHideFlags: 0
@@ -3723,6 +3728,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
+  nom: Idiot
 --- !u!1 &3729541144253888381
 GameObject:
   m_ObjectHideFlags: 0
@@ -4418,6 +4424,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
+  nom: Idiot
 --- !u!1 &4248592982301113965
 GameObject:
   m_ObjectHideFlags: 0
@@ -4854,6 +4861,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
+  nom: Idiot
 --- !u!1 &4644125316928451883
 GameObject:
   m_ObjectHideFlags: 0
@@ -5476,6 +5484,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
+  nom: Idiot
 --- !u!1 &5110789284012687701
 GameObject:
   m_ObjectHideFlags: 0
@@ -5833,6 +5842,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
+  nom: Idiot
 --- !u!1 &5483597963681315986
 GameObject:
   m_ObjectHideFlags: 0
@@ -6166,6 +6176,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
+  nom: Idiot
 --- !u!1 &5603876340082775121
 GameObject:
   m_ObjectHideFlags: 0
@@ -8285,6 +8296,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
+  nom: Idiot
 --- !u!1 &7794068023232714951
 GameObject:
   m_ObjectHideFlags: 0
@@ -9167,6 +9179,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e9d24fd4cb5ef64c9b1bd3584a9825c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
+  nom: Idiot
 --- !u!1 &8428507335160943498
 GameObject:
   m_ObjectHideFlags: 0
